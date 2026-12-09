@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel Clínica Rivera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f4f5f7;--col:#ebecf0;--card:#fff;--ink:#172b4d;--ink2:#5e6c84;--ink3:#8993a4;--line:#dfe1e6;
+  --blue:#0c66e4;--green:#1f845a;--amber:#b38600;--red:#c9372c;--violet:#6e5dc6;--shadow:0 1px 1px rgba(9,30,66,.2),0 0 1px rgba(9,30,66,.25)}
+@media (prefers-color-scheme:dark){:root{--bg:#1d2125;--col:#101204;--col:#161a1d;--card:#22272b;--ink:#dee4ea;--ink2:#9fadbc;--ink3:#738496;--line:#333b42;
+  --blue:#579dff;--green:#4bce97;--amber:#e2b203;--red:#f87168;--violet:#9f8fef;--shadow:0 1px 1px rgba(0,0,0,.5)}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 24px;background:var(--card);border-bottom:1px solid var(--line)}
+.brand b{font-size:16px;display:block}.brand span{color:var(--ink2);font-size:12.5px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{font:inherit;font-weight:500;border:0;background:transparent;color:var(--ink2);padding:8px 12px;border-radius:6px;cursor:pointer}
+nav button:hover{background:var(--col)}
+nav button[aria-pressed="true"]{background:var(--blue);color:#fff}
+main{padding:22px 24px 50px}
+.view[hidden]{display:none}
+h2{font-size:20px;margin:0}
+.sub{color:var(--ink2);margin:4px 0 18px;max-width:75ch}
+.board{display:flex;gap:12px;overflow-x:auto;align-items:flex-start;padding-bottom:12px}
+.list{background:var(--col);border-radius:12px;padding:10px;flex:0 0 290px;display:flex;flex-direction:column;gap:8px}
+.list-h{display:flex;justify-content:space-between;align-items:center;font-weight:600;padding:4px 6px 2px;font-size:13.5px}
+.list-h small{color:var(--ink3);font-weight:500}
+.card{background:var(--card);border-radius:8px;padding:10px 12px;box-shadow:var(--shadow)}
+.card .t{font-weight:600}
+.card .w{color:var(--ink2);font-size:12.5px}
+.big{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:4px 0}
+.k{font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.labels{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}
+.lb{font-size:11px;font-weight:600;padding:1px 8px;border-radius:4px;color:#fff;white-space:nowrap}
+.lb.blue{background:var(--blue)}.lb.green{background:var(--green)}.lb.amber{background:var(--amber)}.lb.red{background:var(--red)}.lb.violet{background:var(--violet)}
+.lb.gray{background:var(--col);color:var(--ink2);border:1px solid var(--line)}
+.meter{height:6px;background:var(--col);border-radius:3px;overflow:hidden;margin-top:6px}.meter span{display:block;height:100%;background:var(--blue)}
+.up{color:var(--green)}.down{color:var(--red)}.pc{color:var(--ink3);font-style:italic}
+.months{display:flex;flex-direction:column;gap:5px;margin-top:6px}
+.mrow{display:grid;grid-template-columns:34px 1fr 54px;gap:8px;align-items:center;font-size:12px}
+.mrow .bar{height:10px;background:var(--col);border-radius:3px;overflow:hidden}.mrow .bar span{display:block;height:100%;background:var(--blue)}
+.mrow b{text-align:right;font-weight:600}
+.fn{border-top:1px solid var(--line);padding-top:7px;margin-top:7px}
+.fn .n{font-size:13px;font-weight:500}
+.fn .m{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}
+.who{display:flex;align-items:center;gap:8px;margin:4px 0 2px}
+.av{width:26px;height:26px;border-radius:50%;background:var(--violet);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;flex:none}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:-6px 0 14px}
+.filters button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--card);color:var(--ink2);padding:5px 10px;border-radius:6px;cursor:pointer}
+.filters button[aria-pressed="true"]{border-color:var(--blue);color:var(--blue);font-weight:600}
+.card.hide{display:none}
+a{color:var(--blue)}
+.doc a{font-weight:600;text-decoration:none}.doc a:hover{text-decoration:underline}
+.legend{color:var(--ink2);font-size:12.5px;margin-top:10px}
+footer{color:var(--ink3);font-size:12px;padding:0 24px 30px}
+@media (max-width:600px){main{padding:16px}.list{flex-basis:260px}header{padding:14px 16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><b>Clínica Dr. Daniel Rivera</b><span id="stamp"></span></div>
+  <nav id="tabs">
+    <button data-v="principal" aria-pressed="true">Panel principal</button>
+    <button data-v="organigrama" aria-pressed="false">Organigrama y funciones</button>
+    <button data-v="metas" aria-pressed="false">Metas</button>
+    <button data-v="social" aria-pressed="false">Social media</button>
+    <button data-v="docs" aria-pressed="false">Documentos</button>
+  </nav>
+</header>
+
+<main>
+  <section class="view" id="principal">
+    <h2>Panel principal</h2>
+    <p class="sub" id="verdict"></p>
+    <div class="board" id="board-principal"></div>
+  </section>
+
+  <section class="view" id="organigrama" hidden>
+    <h2>Organigrama y funciones</h2>
+    <p class="sub">Un tablero por departamento. Cada tarjeta es un cargo con la persona que lo ocupa y sus funciones: principal o secundaria, su SOP y si se puede automatizar.</p>
+    <div class="filters" id="ofilter">
+      <button data-f="todas" aria-pressed="true">Todas las funciones</button>
+      <button data-f="principal" aria-pressed="false">Solo principales</button>
+      <button data-f="si" aria-pressed="false">Automatizables</button>
+      <button data-f="sinsop" aria-pressed="false">Sin SOP</button>
+    </div>
+    <div class="board" id="board-org"></div>
+    <p class="legend" id="org-sum"></p>
+  </section>
+
+  <section class="view" id="metas" hidden>
+    <h2>Metas y estrategias</h2>
+    <p class="sub">Meta del trimestre y del mes por departamento, con la estrategia principal. Lo marcado "por definir" se completa en la estrategia mensual con socios.</p>
+    <div class="board" id="board-metas"></div>
+  </section>
+
+  <section class="view" id="social" hidden>
+    <h2>Social media</h2>
+    <p class="sub">Se alimenta con los datos de las cuentas de la clínica. Mientras no estén conectadas, los campos quedan vacíos.</p>
+    <div class="board" id="board-social"></div>
+  </section>
+
+  <section class="view" id="docs" hidden>
+    <h2>Documentos importantes</h2>
+    <p class="sub">Todo lo que el equipo necesita a mano, en un solo lugar.</p>
+    <div class="board" id="board-docs"></div>
+  </section>
+</main>
+<footer>Cappa · Ventas, leads y agendas desde la hoja Overview 2026, actualizadas de lunes a sábado.</footer>
+
+<script src="data.js"></script>
+<script>
+{
+const R=window.RIVERA, META=100000000;
+const $=id=>document.getElementById(id);
+const meses=Object.keys(R.ventas), cur=meses[meses.length-1], prev=meses[meses.length-2];
+const per=R.periodos[cur], dia=per.corte, dias=per.dias;
+const last=a=>{if(!a)return null;for(let i=a.length-1;i>=0;i--)if(a[i]!=null)return a[i];return null};
+const at=(a,d)=>{if(!a)return null;for(let i=Math.min(d,a.length)-1;i>=0;i--)if(a[i]!=null)return a[i];return null};
+const M=n=>n==null?'—':(n>=1e6?(n/1e6).toLocaleString('es-CO',{maximumFractionDigits:1})+'M':'$'+Math.round(n).toLocaleString('es-CO'));
+const N=n=>n==null?'—':Math.round(n).toLocaleString('es-CO');
+const P=n=>n==null||!isFinite(n)?'—':Math.round(n)+'%';
+const card=(h)=>'<div class="card">'+h+'</div>';
+const list=(t,sub,cards)=>'<div class="list"><div class="list-h">'+t+'<small>'+(sub||'')+'</small></div>'+cards.join('')+'</div>';
+const lb=(t,c)=>'<span class="lb '+c+'">'+t+'</span>';
+
+$('stamp').textContent='Datos al '+dia+' de '+cur.toLowerCase()+' '+per.anio+' · actualizado '+(R.actualizado||'');
+
+/* ---------- Panel principal ---------- */
+const vCur=at(R.ventas[cur],dia), vPrevSame=at(R.ventas[prev],dia);
+const lCur=at(R.leads[cur],dia), aCur=at(R.agend[cur],dia), lPrev=at(R.leads[prev],dia), aPrev=at(R.agend[prev],dia);
+const tot=m=>m===cur?vCur:last(R.ventas[m]);
+const anio=meses.reduce((s,m)=>s+(tot(m)||0),0);
+const cerrados=meses.filter(m=>m!==cur);
+const prom=cerrados.reduce((s,m)=>s+(tot(m)||0),0)/cerrados.length;
+const best=cerrados.map(m=>[m,tot(m)]).sort((a,b)=>b[1]-a[1])[0];
+const proy=vCur/dia*dias;
+const leadsAnio=meses.reduce((s,m)=>s+((m===cur?lCur:last(R.leads[m]))||0),0);
+const agAnio=meses.reduce((s,m)=>s+((m===cur?aCur:last(R.agend[m]))||0),0);
+const mkAnio=meses.reduce((s,m)=>s+((m===cur?at(R.mkt[m],dia):last(R.mkt[m]))||0),0);
+const vs=vPrevSame?(vCur/vPrevSame-1)*100:null;
+$('verdict').textContent=cur+' lleva '+M(vCur)+' al día '+dia+(vs!=null?' ('+(vs>=0?'+':'')+Math.round(vs)+'% contra '+prev.toLowerCase()+' al mismo día)':'')+'. En el año van '+M(anio)+' desde '+meses[0].toLowerCase()+'.';
+const maxM=Math.max(...meses.map(m=>tot(m)||0),META);
+const rows=meses.map(m=>'<div class="mrow"><span>'+m.slice(0,3)+'</span><div class="bar"><span style="width:'+((tot(m)||0)/maxM*100)+'%;'+(m===cur?'opacity:.5':'')+'"></span></div><b>'+M(tot(m))+'</b></div>').join('');
+$('board-principal').innerHTML=[
+ list('Este mes',cur,[
+  card('<div class="k">Ventas del mes</div><div class="big">'+M(vCur)+'</div><div class="w">Meta 100M · llevamos '+P(vCur/META*100)+'</div><div class="meter"><span style="width:'+Math.min(100,vCur/META*100)+'%"></span></div>'),
+  card('<div class="k">Proyección al cierre</div><div class="big">'+M(proy)+'</div><div class="w">Si sigue el ritmo de '+dia+' de '+dias+' días</div>'),
+  card('<div class="k">Contra '+prev.toLowerCase()+' al día '+dia+'</div><div class="big '+(vs>=0?'up':'down')+'">'+(vs>=0?'+':'')+P(vs)+'</div><div class="w">'+prev+' llevaba '+M(vPrevSame)+'</div>')
+ ]),
+ list('Año '+per.anio,'desde '+meses[0].toLowerCase(),[
+  card('<div class="k">Ventas acumuladas</div><div class="big">'+M(anio)+'</div><div class="w">'+meses.length+' meses · promedio '+M(prom)+' por mes cerrado</div>'),
+  card('<div class="k">Mejor mes</div><div class="big">'+M(best[1])+'</div><div class="w">'+best[0]+'</div>'),
+  card('<div class="k">Ventas por mes</div><div class="months">'+rows+'</div>')
+ ]),
+ list('Embudo','',[
+  card('<div class="k">Leads del mes</div><div class="big '+(lCur>=lPrev?'up':'down')+'">'+N(lCur)+'</div><div class="w">'+prev+' al día '+dia+': '+N(lPrev)+'</div>'),
+  card('<div class="k">Citas agendadas</div><div class="big '+(aCur>=aPrev?'up':'down')+'">'+N(aCur)+'</div><div class="w">'+prev+' al día '+dia+': '+N(aPrev)+'</div>'),
+  card('<div class="k">Lead → agenda</div><div class="big">'+P(lCur?aCur/lCur*100:null)+'</div><div class="w">En el año: '+P(agAnio/leadsAnio*100)+' ('+N(agAnio)+' agendas de '+N(leadsAnio)+' leads)</div>'),
+  card('<div class="k">Ventas que vienen de marketing</div><div class="big">'+P(mkAnio/anio*100)+'</div><div class="w">Acumulado del año</div>')
+ ]),
+ list('Por medir','',[
+  ['Asistencia a la valoración'],['Presupuestos aceptados'],['Ticket promedio'],['Costo por lead y por agenda'],['Utilidad del mes'],['Caja cuadrada en 0']
+ ].map(x=>card('<div class="t">'+x[0]+'</div><div class="w pc">Por confirmar</div>')))
+].join('');
+
+/* ---------- Organigrama ---------- */
+// [nombre, tipo, sop, automatizable: si | parcial | no]
+const D=[
+ {d:'Dirección',cargos:[
+  {c:'Socios',p:'Sebastián García · Juan Alvira',f:[['Definir rumbo y meta de la clínica','principal','',"no"],['Aprobar inversiones','principal','',"no"],['Reparto de utilidades','secundaria','',"parcial"]]},
+  {c:'Asesor estratégico',p:'Sebastián García',f:[['Crear y documentar sistemas (SOP)','principal','En borrador',"parcial"],['Estrategia mensual con socios','principal','En borrador',"parcial"]]},
+  {c:'Administrador de la clínica',p:'Sebastián García (temporal)',f:[['Reunión de marketing y ventas (miércoles)','principal','En borrador',"parcial"],['Revisar procesos y corregir fallas','principal','En borrador',"parcial"],['Cierre de mes y reparto de utilidades','principal','En borrador',"parcial"]]}
+ ]},
+ {d:'Comercial',cargos:[
+  {c:'Líder comercial',p:'Helen',f:[['Seguimiento a leads y presupuestos','principal','',"si"],['Cierre de tratamientos','principal','',"no"],['Campañas a pacientes antiguos','principal','Reglas de diciembre',"si"],['Reporte semanal de contactados y agendados','secundaria','',"si"],['Matriz de financiación para pacientes','secundaria','',"no"]]},
+  {c:'Recepción y agendamiento',p:'Helen',f:[['Responder WhatsApp y llamadas','principal','',"si"],['Agendar valoraciones con 2 horarios','principal','',"si"],['Confirmar citas el día anterior','principal','',"si"],['Recibir al paciente','secundaria','',"no"]]},
+  {c:'Red de referidos',p:'Vacante',f:[['Programa de referidos','principal','',"parcial"]]}
+ ]},
+ {d:'Marketing',cargos:[
+  {c:'Pauta Google',p:'Felipe Angarita',f:[['Campañas de Google nacional','principal','',"parcial"],['Reporte mensual de resultados','secundaria','',"si"]]},
+  {c:'Pauta Meta',p:'Cristian',f:[['Campañas de Meta nacional y Estados Unidos','principal','',"parcial"],['Embudos de pacientes internacionales','principal','',"parcial"]]},
+  {c:'Contenido y redes',p:'Valeria',f:[['Publicaciones y reels','principal','',"parcial"],['Calendario de contenido','principal','',"si"],['Testimonios y casos antes y después','secundaria','',"no"]]}
+ ]},
+ {d:'Clínica',cargos:[
+  {c:'Director médico',p:'Dr. Daniel Rivera',f:[['Valoración y diagnóstico','principal','',"no"],['Procedimientos: implantes y diseño de sonrisa','principal','',"no"],['Plan de tratamiento y presupuesto','principal','',"parcial"],['Definir protocolos clínicos','secundaria','',"no"]]},
+  {c:'Auxiliar',p:'Tatiana',f:[['Asistir al doctor','principal','',"no"],['Esterilización y preparación','principal','',"no"],['Control de materiales','secundaria','',"si"]]}
+ ]},
+ {d:'Administración',cargos:[
+  {c:'Administración y caja',p:'Helen',f:[['Cuadre de caja diario','principal','FIN-001',"parcial"],['Registro en el cash ledger','principal','',"parcial"],['Preparar el cierre de mes','principal','En borrador',"parcial"],['Pagos a proveedores y laboratorio','secundaria','',"parcial"]]}
+ ]}
+];
+const AUT={si:['Automatizable','green'],parcial:['En parte','amber'],no:['No automatizable','gray']};
+const ini=p=>p.replace(/\(.*?\)/g,'').split(/[ ·]+/).filter(w=>/^[A-ZÁÉÍÓÚ]/.test(w)&&w!=='Dr.').slice(0,2).map(w=>w[0]).join('')||'?';
+function renderOrg(f){
+  $('board-org').innerHTML=D.map(dep=>list(dep.d,dep.cargos.length+' cargos',dep.cargos.map(c=>{
+    const fs=c.f.filter(x=>f==='todas'||(f==='principal'&&x[1]==='principal')||(f==='si'&&x[3]!=='no')||(f==='sinsop'&&!x[2]));
+    return '<div class="card'+(fs.length?'':' hide')+'"><div class="t">'+c.c+'</div><div class="who"><span class="av">'+ini(c.p)+'</span><span class="w">'+c.p+'</span></div>'
+     +fs.map(x=>'<div class="fn"><div class="n">'+x[0]+'</div><div class="m">'+lb(x[1]==='principal'?'Principal':'Secundaria',x[1]==='principal'?'blue':'violet')+lb(x[2]?'SOP: '+x[2]:'Sin SOP',x[2]?(x[2]==='En borrador'?'amber':'green'):'red')+lb(AUT[x[3]][0],AUT[x[3]][1])+'</div></div>').join('')+'</div>'})
+  )).join('');
+}
+renderOrg('todas');
+const allF=D.flatMap(d=>d.cargos.flatMap(c=>c.f));
+$('org-sum').textContent=D.reduce((s,d)=>s+d.cargos.length,0)+' cargos · '+allF.length+' funciones · '+allF.filter(x=>x[1]==='principal').length+' principales · '+allF.filter(x=>x[2]).length+' con SOP o borrador · '+allF.filter(x=>x[3]==='si').length+' automatizables y '+allF.filter(x=>x[3]==='parcial').length+' en parte. Clasificación en borrador para validar con los socios.';
+$('ofilter').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('ofilter').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderOrg(b.dataset.f)});
+
+/* ---------- Metas ---------- */
+const meta=(k,t,w,c)=>card('<div class="labels">'+lb(k,c)+'</div><div class="t">'+t+'</div>'+(w?'<div class="w">'+w+'</div>':''));
+const pd='<span class="pc">Por definir</span>';
+$('board-metas').innerHTML=[
+ list('Principales','',[meta('Plan 120 días','100M de ventas al mes','Piso de 50 a 70M · octubre cerró en 71,6M','blue'),meta('Diciembre','Caja rápida con pacientes que ya nos conocen','Llevamos '+M(vCur)+' al día '+dia,'green'),meta('De fondo','Que la clínica funcione sin depender del Doctor ni de los socios','','violet')]),
+ list('Dirección','',[meta('Trimestre','Funciones principales con SOP aprobado',pd,'blue'),meta('Mes','Nota de estrategia del mes antes del día 5','Máximo 3 prioridades con responsable','green')]),
+ list('Comercial','',[meta('Trimestre',pd,'','blue'),meta('Mes','Unos 25 contactos al día con las 7 reglas de diciembre','Seguimiento, llamadas, control a $99.000, blanqueamiento, presupuesto congelado, referido y bono de regalo','green'),meta('Indicador','Contactados · agendados · asistieron · $','Se reporta cada miércoles','amber')]),
+ list('Marketing','',[meta('Trimestre',pd,'','blue'),meta('Mes',pd,'','green'),meta('Indicador','Leads y citas agendadas por canal','Leads '+N(lCur)+' · agendas '+N(aCur)+' en '+cur.toLowerCase(),'amber')]),
+ list('Clínica','',[meta('Mes','Abrir espacios de agenda en diciembre','Dr. Rivera','green'),meta('Trimestre',pd,'','blue')]),
+ list('Administración','',[meta('Mes','Cierre antes del día 3 con diferencia 0','Reserva de 10M antes de repartir','green'),meta('Trimestre','Análisis de rentabilidad por procedimiento','Tarea en curso','blue')])
+].join('');
+
+/* ---------- Social ---------- */
+const sc=(t,w)=>card('<div class="t">'+t+'</div><div class="w pc">'+w+'</div>');
+$('board-social').innerHTML=[
+ list('Instagram','',[sc('Seguidores','Por conectar'),sc('Visualizaciones del mes','Por conectar'),sc('Alcance','Por conectar')]),
+ list('Facebook','',[sc('Seguidores','Por conectar'),sc('Visualizaciones del mes','Por conectar')]),
+ list('TikTok','',[sc('Seguidores','Por conectar'),sc('Visualizaciones del mes','Por conectar')]),
+ list('Posts destacados','del mes',[sc('Sin datos todavía','Aquí aparecerán los 3 posts con más visualizaciones')]),
+ list('Responsable','',[card('<div class="who"><span class="av">V</span><span>Valeria · Contenido y redes</span></div>')])
+].join('');
+
+/* ---------- Documentos ---------- */
+const doc=(t,w,href,k,c)=>card('<div class="labels">'+lb(k,c)+'</div><div class="doc">'+(href?'<a href="'+href+'" target="_blank" rel="noopener">'+t+' ↗</a>':'<b>'+t+'</b>')+'</div><div class="w">'+w+'</div>');
+$('board-docs').innerHTML=[
+ list('Números','',[doc('Cash ledger','Banco, efectivo, cierre y resumen de la clínica','https://docs.google.com/spreadsheets/d/1-97oPwrTmnGHeCxT3Q7LCVkGPDuGaLTUntopCGlLfOw/edit','Finanzas','green'),doc('Performance','Reporte mensual de marketing por canal','https://docs.google.com/spreadsheets/d/1rJbS_186zEE4BhXN00MGdJhqNESi73U30ELeQgmj1g4/edit','Marketing','blue'),doc('Ritmo de ventas','Cómo va el mes contra el mismo día de cada mes','index.html','Tablero','violet')]),
+ list('Procedimientos (SOP)','',[doc('FIN-001 Cuadre de caja diario','Helen · Administración y caja','','SOP','green'),doc('Cierre de mes y reparto de utilidades','En borrador','','SOP','amber'),doc('Reunión de marketing y ventas','En borrador','','SOP','amber')]),
+ list('Planes y reportes','',[doc('Plan de 120 días','Meta de 100M al mes','','Plan','blue'),doc('Reglas para agendar pacientes · diciembre','7 reglas, responsable Helen','','Plan','blue'),doc('Reporte semanal','Acta de la reunión del miércoles','','Plantilla','violet')])
+].join('');
+
+/* ---------- Tabs ---------- */
+const views=['principal','organigrama','metas','social','docs'];
+const show=v=>{if(!views.includes(v))v='principal';views.forEach(x=>$(x).hidden=x!==v);$('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;location.hash=b.dataset.v});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
