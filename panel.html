@@ -254,10 +254,10 @@ const AUTC={si:'var(--good)',parcial:'var(--warn)',no:'var(--line)'};
 const SEED={
  empresa:'Clínica Dr. Daniel Rivera',
  socios:'Juan Alvira · Dr. Daniel Rivera',
- asesor:{c:'Asesor estratégico',p:'Sebastián García'},
+ asesor:{c:'Consultor',p:'Sebastián García'},
  deps:['Dirección','Comercial','Marketing','Clínica','Administración'],
  cargos:[
-  {id:'adm',c:'Administrador del negocio',p:'Sebastián García (temporal)',d:'Dirección'},
+  {id:'adm',c:'Administrador del negocio',p:'Por asignar',d:'Dirección'},
   {id:'lid',c:'Líder comercial',p:'Helen',d:'Comercial'},
   {id:'rec',c:'Recepción y agendamiento',p:'Helen',d:'Comercial'},
   {id:'ref',c:'Red de referidos',p:'Vacante',d:'Comercial'},
@@ -269,14 +269,14 @@ const SEED={
   {id:'caj',c:'Administración y caja',p:'Helen',d:'Administración'}
  ],
  funciones:[
-  ['asesor','Crear y documentar sistemas (SOP)','principal','borrador','parcial','equipo'],
-  ['asesor','Estrategia mensual con socios','principal','borrador','parcial','financiero'],
-  ['adm','Reunión semanal de marketing y ventas','principal','borrador','parcial','equipo'],
-  ['adm','Revisar procesos y corregir fallas','principal','borrador','parcial','equipo'],
-  ['adm','Cierre de mes y reparto de utilidades','principal','borrador','parcial','financiero'],
+  ['asesor','Crear y documentar sistemas (SOP)','principal','borrador','parcial','equipo','Disparador: aparece una función con pasos que no tiene SOP\n\nPasos:\n1. Identificar la función sin SOP\n2. Levantar cómo se hace hoy con quien la hace\n3. Escribir el borrador del SOP\n4. Revisión del consultor\n5. Validar con los socios si toca lo clínico o el dinero\n6. Aprobar y guardar\n7. Entregar al encargado y registrar que fue entrenado\n\nEvidencia: SOP aprobado con fecha y versión\nMeta: 100% de funciones principales con SOP'],
+  ['asesor','Estrategia mensual con socios','principal','borrador','parcial','financiero','Disparador: primera semana de cada mes\n\nPasos:\n1. Resumen del mes: facturación contra meta, ventas, pauta por canal y caja\n2. Revisar el avance del plan de 120 días\n3. Revisar decisiones pendientes con los socios\n4. Decidir la meta del mes siguiente\n5. Elegir máximo 3 prioridades con responsable\n6. Definir presupuesto por canal y gastos grandes\n7. Escribir la nota del mes y contarla al equipo el miércoles\n\nEvidencia: nota de estrategia del mes\nMeta: escrita antes del día 5'],
+  ['adm','Reunión semanal de marketing y ventas','principal','borrador','parcial','equipo','Disparador: miércoles de 4 a 5 pm (semanal hasta dic 2026; desde enero, cada dos semanas)\n\nPasos:\n1. Compromisos de la reunión pasada: ¿se cumplieron?\n2. Google: cómo va\n3. Meta: cómo va\n4. Social media: cómo va\n5. Ventas contra la meta\n6. Compromisos nuevos con responsable y fecha\n7. Enviar el acta al grupo\n\nEvidencia: reporte semanal (acta)\nMeta: acta enviada el mismo día'],
+  ['adm','Revisar procesos y corregir fallas','principal','borrador','parcial','equipo','Disparador: el sistema marca una falla o el encargado la reporta\n\nPasos:\n1. Llega el aviso de la falla\n2. Registrar qué función, qué pasó y la fecha\n3. Encontrar la causa: no hay SOP, el SOP está mal, falta entrenamiento o no se cumplió\n4. Decidir el arreglo: crear o ajustar el SOP, reentrenar o cambiar al encargado\n5. Aplicar el arreglo y avisar al encargado\n6. A las 2 semanas verificar que ya no falla\n7. Cerrar la falla con fecha\n\nEvidencia: registro de fallas\nMeta: fallas cerradas en menos de 14 días'],
+  ['adm','Cierre de mes y reparto de utilidades','principal','borrador','parcial','financiero','Disparador: último día del mes (cierre) y día 1 (reparto)\n\nPasos:\n1. Helen cuenta el efectivo de la caja y mira el saldo del banco\n2. Helen anota los dos en la hoja CIERRE del libro de caja\n3. Se revisa que la diferencia dé 0; si no da, se corrige antes de repartir\n4. Se aparta la reserva de 10M\n5. Se reparte según el acuerdo de socios\n6. Los pagos se anotan en SALE con su categoría\n7. Se envía el resumen del cierre a los socios\n\nEvidencia: fila del mes en CIERRE + comprobantes\nMeta: cierre antes del día 3 con diferencia 0'],
   ['lid','Seguimiento a leads y presupuestos','principal','','si','clientes'],
   ['lid','Cierre de tratamientos','principal','','no','clientes'],
-  ['lid','Campañas a pacientes antiguos','principal','','si','clientes'],
+  ['lid','Campañas a pacientes antiguos','principal','Reglas de diciembre','si','clientes','Reglas de diciembre (responsable Helen):\n1. Seguimiento a todo el que escribió y no agendó: WhatsApp y al día siguiente llamada\n2. Llamar a todo paciente nuevo el mismo día o al siguiente\n3. Promo navideña: control dental a $99.000 (hasta el 20 dic)\n4. Blanqueamiento como reenganche en la cita de control\n5. Presupuesto congelado: precio 2026 si empieza antes del 31 dic\n6. Referido navideño: trae a un amigo y ambos reciben beneficio\n7. Bono de regalo de Navidad para pacientes antiguos\n\nSiempre: ofrecer 2 horarios concretos y dejar la siguiente cita agendada.\nSolo pacientes con autorización de datos (Ley 1581).'],
   ['lid','Reporte semanal de contactados y agendados','secundaria','','si','equipo'],
   ['lid','Matriz de financiación para pacientes','secundaria','','no','financiero'],
   ['rec','Responder WhatsApp y llamadas','principal','','si','clientes'],
@@ -298,16 +298,16 @@ const SEED={
   ['aux','Asistir en procedimientos','principal','','no','clientes'],
   ['aux','Esterilización y preparación','principal','','no','clientes'],
   ['aux','Control de materiales e inventario','secundaria','','si','proveedores'],
-  ['caj','Cuadre de caja diario','principal','FIN-001','parcial','financiero'],
+  ['caj','Cuadre de caja diario','principal','FIN-001','parcial','financiero','FIN-001 · Cuadre de caja diario\nResponsable: Helen\nFrecuencia: cada día de atención\n\nResultado: caja cuadrada al cierre de cada día, registrada en el libro de caja (hojas BANCO y EFECTIVO).'],
   ['caj','Registro en el libro de caja','principal','','parcial','financiero'],
   ['caj','Preparar el cierre de mes','principal','borrador','parcial','financiero'],
   ['caj','Pagos a proveedores y laboratorio','secundaria','','parcial','proveedores'],
   ['','Selección y entrenamiento de personal nuevo','principal','','parcial','equipo'],
   ['','Evaluar proveedores cada trimestre','secundaria','','parcial','proveedores']
- ].map(f=>({id:uid(),cargo:f[0],n:f[1],tipo:f[2],sop:f[3],sopTxt:'',aut:f[4],ag:f[5]})),
- objetivos:'Llegar a la meta de ventas del mes - Líder comercial\nResponder y agendar cada lead el mismo día - Recepción\nCierre de caja del mes en 0 antes del día 3 - Administración y caja'
+ ].map(f=>({id:uid(),cargo:f[0],n:f[1],tipo:f[2],sop:f[3]||(f[6]?'borrador':''),sopTxt:f[6]||'',aut:f[4],ag:f[5]})),
+ objetivos:'Unos 25 contactos al día a pacientes antiguos y leads con las 7 reglas de diciembre - Helen\nPromo de control dental a $99.000 hasta el 20 de diciembre - Helen\nPresupuestos sin aceptar: precio 2026 congelado si empiezan antes del 31 de diciembre - Helen\nAbrir espacios de agenda en diciembre - Dr. Rivera\nReportar contactados, agendados, asistieron y $ cada miércoles - Helen'
 };
-const KEY='panel-empresa-v1';
+const KEY='panel-empresa-v2';
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 if(!S||!S.cargos)S=JSON.parse(JSON.stringify(SEED));
@@ -423,7 +423,7 @@ $('copyJson').addEventListener('click',()=>{const t=JSON.stringify(S,null,1);(na
 let armed={};
 const confirmTwice=(k,msg,fn)=>{if(armed[k]){armed[k]=0;fn()}else{armed[k]=1;toast(msg);setTimeout(()=>armed[k]=0,3000)}};
 $('reset').addEventListener('click',()=>confirmTwice('r','Toca otra vez para volver a los datos originales',()=>{S=JSON.parse(JSON.stringify(SEED));save();renderBoard();renderGen();renderObj();toast('Datos restaurados')}));
-$('blank').addEventListener('click',()=>confirmTwice('b','Toca otra vez para empezar una empresa en blanco',()=>{S={empresa:'Nueva empresa',socios:'Por definir',asesor:{c:'Asesor estratégico',p:'Por definir'},deps:['Dirección','Comercial','Operación','Administración'],cargos:[{id:uid(),c:'Gerente general',p:'Por definir',d:'Dirección'},{id:uid(),c:'Comercial',p:'Vacante',d:'Comercial'},{id:uid(),c:'Operación',p:'Vacante',d:'Operación'},{id:uid(),c:'Administración y caja',p:'Vacante',d:'Administración'}],funciones:[],objetivos:''};save();$('empresa').textContent=S.empresa;renderBoard();renderGen();renderObj();toast('Empresa en blanco: usa el generador')}));
+$('blank').addEventListener('click',()=>confirmTwice('b','Toca otra vez para empezar una empresa en blanco',()=>{S={empresa:'Nueva empresa',socios:'Por definir',asesor:{c:'Consultor',p:'Por definir'},deps:['Dirección','Comercial','Operación','Administración'],cargos:[{id:uid(),c:'Gerente general',p:'Por definir',d:'Dirección'},{id:uid(),c:'Comercial',p:'Vacante',d:'Comercial'},{id:uid(),c:'Operación',p:'Vacante',d:'Operación'},{id:uid(),c:'Administración y caja',p:'Vacante',d:'Administración'}],funciones:[],objetivos:''};save();$('empresa').textContent=S.empresa;renderBoard();renderGen();renderObj();toast('Empresa en blanco: usa el generador')}));
 
 /* ---------- Generador E-Myth ---------- */
 const LIB={
@@ -447,11 +447,11 @@ renderBoard();renderGen();
 /* ---------- Metas, social, documentos ---------- */
 const pd='<span class="pc">Por definir</span>';
 const G=[
- ['Negocio','100M de ventas al mes',pd,'Que funcione sin depender de los dueños'],
- ['Comercial',pd,pd,'Responder y agendar cada lead el mismo día'],
+ ['Negocio','100M de ventas al mes (plan de 120 días; piso 50 a 70M)','Caja rápida con pacientes que ya conocen la clínica','Que funcione sin depender de los dueños'],
+ ['Comercial',pd,'Unos 25 contactos al día con las 7 reglas de diciembre','Responder y agendar cada lead el mismo día'],
  ['Marketing',pd,pd,'Medir costo por cita por canal'],
- ['Operación',pd,pd,'Un estándar de servicio igual para todos'],
- ['Administración',pd,'Cierre de mes antes del día 3 con diferencia 0','Reserva antes de repartir utilidades'],
+ ['Clínica',pd,'Abrir espacios de agenda en diciembre','Un estándar de servicio igual para todos'],
+ ['Administración','Rentabilidad por procedimiento','Cierre de mes antes del día 3 con diferencia 0','Reserva de 10M antes de repartir utilidades'],
  ['Dirección','Funciones principales con SOP aprobado','Estrategia del mes escrita antes del día 5','Máximo 3 prioridades al mes con responsable']
 ];
 $('goals').innerHTML=G.map(g=>'<div class="goal"><h3>'+g[0]+'</h3><dl><dt>Trimestre</dt><dd>'+g[1]+'</dd><dt>Mes</dt><dd>'+g[2]+'</dd><dt>Estrategia</dt><dd>'+g[3]+'</dd></dl></div>').join('');
