@@ -153,6 +153,7 @@ footer .wrap{color:var(--ink3);font-size:12.5px;padding-bottom:40px}
 .obj em{font-style:normal;color:var(--ink3);font-size:13px;margin-left:auto;white-space:nowrap}
 .objedit{margin-top:14px}
 .objedit textarea{width:100%;min-height:110px;font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.sopv{font-size:14px;line-height:1.55;border-left:3px solid var(--line);padding:4px 0 4px 14px;margin-top:-4px}.sopv:empty{display:none}.sopv .h1{font-weight:700;font-size:16px;margin-bottom:2px}.sopv .h2{font-weight:700;margin-top:10px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:13.5px;opacity:0;transition:.2s;z-index:20;pointer-events:none}
 .toast.on{opacity:1;transform:translateX(-50%)}
 .node.adv{border-style:dashed}
@@ -269,14 +270,17 @@ const SEED={
   {id:'caj',c:'Administración y caja',p:'Helen',d:'Administración'}
  ],
  funciones:[
-  ['asesor','Crear y documentar sistemas (SOP)','principal','borrador','parcial','equipo','Disparador: aparece una función con pasos que no tiene SOP\n\nPasos:\n1. Identificar la función sin SOP\n2. Levantar cómo se hace hoy con quien la hace\n3. Escribir el borrador del SOP\n4. Revisión del consultor\n5. Validar con los socios si toca lo clínico o el dinero\n6. Aprobar y guardar\n7. Entregar al encargado y registrar que fue entrenado\n\nEvidencia: SOP aprobado con fecha y versión\nMeta: 100% de funciones principales con SOP'],
-  ['asesor','Estrategia mensual con socios','principal','borrador','parcial','financiero','Disparador: primera semana de cada mes\n\nPasos:\n1. Resumen del mes: facturación contra meta, ventas, pauta por canal y caja\n2. Revisar el avance del plan de 120 días\n3. Revisar decisiones pendientes con los socios\n4. Decidir la meta del mes siguiente\n5. Elegir máximo 3 prioridades con responsable\n6. Definir presupuesto por canal y gastos grandes\n7. Escribir la nota del mes y contarla al equipo el miércoles\n\nEvidencia: nota de estrategia del mes\nMeta: escrita antes del día 5'],
-  ['adm','Reunión semanal de marketing y ventas','principal','borrador','parcial','equipo','Disparador: miércoles de 4 a 5 pm (semanal hasta dic 2026; desde enero, cada dos semanas)\n\nPasos:\n1. Compromisos de la reunión pasada: ¿se cumplieron?\n2. Google: cómo va\n3. Meta: cómo va\n4. Social media: cómo va\n5. Ventas contra la meta\n6. Compromisos nuevos con responsable y fecha\n7. Enviar el acta al grupo\n\nEvidencia: reporte semanal (acta)\nMeta: acta enviada el mismo día'],
-  ['adm','Revisar procesos y corregir fallas','principal','borrador','parcial','equipo','Disparador: el sistema marca una falla o el encargado la reporta\n\nPasos:\n1. Llega el aviso de la falla\n2. Registrar qué función, qué pasó y la fecha\n3. Encontrar la causa: no hay SOP, el SOP está mal, falta entrenamiento o no se cumplió\n4. Decidir el arreglo: crear o ajustar el SOP, reentrenar o cambiar al encargado\n5. Aplicar el arreglo y avisar al encargado\n6. A las 2 semanas verificar que ya no falla\n7. Cerrar la falla con fecha\n\nEvidencia: registro de fallas\nMeta: fallas cerradas en menos de 14 días'],
-  ['adm','Cierre de mes y reparto de utilidades','principal','borrador','parcial','financiero','Disparador: último día del mes (cierre) y día 1 (reparto)\n\nPasos:\n1. Helen cuenta el efectivo de la caja y mira el saldo del banco\n2. Helen anota los dos en la hoja CIERRE del libro de caja\n3. Se revisa que la diferencia dé 0; si no da, se corrige antes de repartir\n4. Se aparta la reserva de 10M\n5. Se reparte según el acuerdo de socios\n6. Los pagos se anotan en SALE con su categoría\n7. Se envía el resumen del cierre a los socios\n\nEvidencia: fila del mes en CIERRE + comprobantes\nMeta: cierre antes del día 3 con diferencia 0'],
+  ['socios','Definir el rumbo y la meta del negocio','principal','','no','financiero'],
+  ['socios','Aprobar inversiones y gastos grandes','principal','','no','financiero'],
+  ['socios','Recibir el reparto de utilidades','secundaria','','parcial','financiero'],
+  ['asesor','Crear y documentar sistemas (SOP)','principal','borrador','parcial','equipo','# ADM-003 Crear y documentar sistemas\n**Clínica Dr. Daniel Rivera · Versión 1 · 2026-12-09**\n\n**Para qué:** cada función con pasos tiene su SOP aprobado.\n**Quién:** Consultor · **Supervisa:** Socios\n**Cuándo:** cuando una función no tiene SOP\n\n## Pasos\n1. Elegir la función sin SOP\n2. Preguntar a quien la hace cómo la hace hoy\n3. Escribir el borrador en este formato\n4. Validar con los socios si toca dinero o lo clínico\n5. Aprobar y guardar\n6. Entrenar al encargado y anotar la fecha\n\n## Prueba de que se hizo\nSOP aprobado con fecha y versión.\n\n## Si algo falla\nSi el encargado no lo cumple, pasa a Revisar procesos.'],
+  ['asesor','Estrategia mensual con socios','principal','borrador','parcial','financiero','# ADM-004 Estrategia mensual con socios\n**Clínica Dr. Daniel Rivera · Versión 1 · 2026-12-09**\n\n**Para qué:** meta, 3 prioridades y presupuesto del mes por escrito.\n**Quién:** Consultor · **Supervisa:** Socios\n**Cuándo:** primera semana de cada mes\n\n## Pasos\n1. Llevar el resumen del mes: ventas, pauta y caja\n2. Revisar el avance del plan de 120 días\n3. Decidir la meta del mes siguiente\n4. Elegir máximo 3 prioridades con responsable\n5. Definir el presupuesto por canal\n6. Contar la estrategia al equipo el miércoles\n\n## Prueba de que se hizo\nNota de estrategia del mes, antes del día 5.\n\n## Si algo falla\nSi no hay reunión, el consultor envía la propuesta por escrito.'],
+  ['adm','Reunión semanal de marketing y ventas','principal','borrador','parcial','equipo','# ADM-001 Reunión semanal de marketing y ventas\n**Clínica Dr. Daniel Rivera · Versión 1 · 2026-12-09**\n\n**Para qué:** cada semana se sabe cómo va cada canal y quién hace qué.\n**Quién:** Administrador · **Supervisa:** Socios\n**Cuándo:** miércoles de 4 a 5 pm\n\n## Pasos\n1. Revisar compromisos de la semana pasada\n2. Google: cómo va\n3. Meta: cómo va\n4. Redes sociales: cómo va\n5. Ventas contra la meta\n6. Compromisos nuevos con responsable y fecha\n7. Enviar el acta al grupo el mismo día\n\n## Prueba de que se hizo\nActa del reporte semanal guardada.\n\n## Si algo falla\nSi no hay reunión, se envía el reporte por escrito ese mismo día.'],
+  ['adm','Revisar procesos y corregir fallas','principal','borrador','parcial','equipo','# ADM-002 Revisar procesos y corregir fallas\n**Clínica Dr. Daniel Rivera · Versión 1 · 2026-12-09**\n\n**Para qué:** ninguna falla se repite.\n**Quién:** Administrador · **Supervisa:** Consultor\n**Cuándo:** cuando aparece una falla\n\n## Pasos\n1. Anotar la falla: qué función, qué pasó y fecha\n2. Encontrar la causa: sin SOP, SOP mal, sin entrenamiento o no se cumplió\n3. Decidir el arreglo\n4. Aplicar el arreglo y avisar al encargado\n5. Revisar a las 2 semanas que no se repite\n6. Cerrar la falla con fecha\n\n## Prueba de que se hizo\nRegistro de fallas con causa, arreglo y fecha de cierre.\n\n## Si algo falla\nSi la falla se repite, se escala a los socios.'],
+  ['adm','Cierre de mes y reparto de utilidades','principal','borrador','parcial','financiero','# FIN-002 Cierre de mes y reparto de utilidades\n**Clínica Dr. Daniel Rivera · Versión 1 · 2026-12-09**\n\n**Para qué:** caja cuadrada en 0 y utilidades repartidas antes del día 3.\n**Quién:** Helen y Administrador · **Supervisa:** Socios\n**Cuándo:** último día del mes y día 1\n\n## Pasos\n1. Contar el efectivo y mirar el saldo del banco · Helen\n2. Anotar los dos en la hoja CIERRE · Helen\n3. Revisar que la diferencia dé 0 · Administrador\n4. Apartar la reserva de 10M · Administrador\n5. Repartir según el acuerdo de socios · Administrador\n6. Anotar los pagos en SALE · Helen\n7. Enviar el resumen a los socios · Administrador\n\n## Prueba de que se hizo\nFila del mes en CIERRE y comprobantes de las transferencias.\n\n## Si algo falla\nSi la diferencia no da 0, no se reparte. Avisar a los socios y corregir primero.'],
   ['lid','Seguimiento a leads y presupuestos','principal','','si','clientes'],
   ['lid','Cierre de tratamientos','principal','','no','clientes'],
-  ['lid','Campañas a pacientes antiguos','principal','Reglas de diciembre','si','clientes','Reglas de diciembre (responsable Helen):\n1. Seguimiento a todo el que escribió y no agendó: WhatsApp y al día siguiente llamada\n2. Llamar a todo paciente nuevo el mismo día o al siguiente\n3. Promo navideña: control dental a $99.000 (hasta el 20 dic)\n4. Blanqueamiento como reenganche en la cita de control\n5. Presupuesto congelado: precio 2026 si empieza antes del 31 dic\n6. Referido navideño: trae a un amigo y ambos reciben beneficio\n7. Bono de regalo de Navidad para pacientes antiguos\n\nSiempre: ofrecer 2 horarios concretos y dejar la siguiente cita agendada.\nSolo pacientes con autorización de datos (Ley 1581).'],
+  ['lid','Campañas a pacientes antiguos','principal','COM-001','si','clientes','# COM-001 Agendar pacientes antiguos · diciembre\n**Clínica Dr. Daniel Rivera · Versión 1 · 2026-12-09**\n\n**Para qué:** caja rápida con pacientes que ya conocen la clínica.\n**Quién:** Helen · **Supervisa:** Consultor\n**Cuándo:** 27 nov al 20 dic, unos 25 contactos al día\n\n## Pasos\n1. Escribir por WhatsApp a quien preguntó y no agendó; al día siguiente, llamar\n2. Llamar a cada paciente nuevo el mismo día\n3. Ofrecer control dental a $99.000 (hasta el 20 dic)\n4. En el control, ofrecer blanqueamiento\n5. Presupuestos sin aceptar: precio 2026 si empiezan antes del 31 dic\n6. Ofrecer referido y bono de regalo de Navidad\n7. Siempre dar 2 horarios y dejar la siguiente cita agendada\n\n## Prueba de que se hizo\nReporte del miércoles: contactados, agendados, asistieron y $.\n\n## Si algo falla\nSolo pacientes con autorización de datos. Quien pida no ser contactado no se vuelve a contactar.'],
   ['lid','Reporte semanal de contactados y agendados','secundaria','','si','equipo'],
   ['lid','Matriz de financiación para pacientes','secundaria','','no','financiero'],
   ['rec','Responder WhatsApp y llamadas','principal','','si','clientes'],
@@ -298,16 +302,16 @@ const SEED={
   ['aux','Asistir en procedimientos','principal','','no','clientes'],
   ['aux','Esterilización y preparación','principal','','no','clientes'],
   ['aux','Control de materiales e inventario','secundaria','','si','proveedores'],
-  ['caj','Cuadre de caja diario','principal','FIN-001','parcial','financiero','FIN-001 · Cuadre de caja diario\nResponsable: Helen\nFrecuencia: cada día de atención\n\nResultado: caja cuadrada al cierre de cada día, registrada en el libro de caja (hojas BANCO y EFECTIVO).'],
+  ['caj','Cuadre de caja diario','principal','FIN-001','parcial','financiero','# FIN-001 Cuadre de caja diario\n**Clínica Dr. Daniel Rivera · Versión 1 · 2026-12-09**\n\n**Para qué:** la caja cuadra al cierre de cada día.\n**Quién:** Helen · **Supervisa:** Administrador\n**Cuándo:** cada día al cerrar\n\n## Pasos\n1. Contar el efectivo de la caja\n2. Revisar los pagos del día en el banco\n3. Anotar efectivo y banco en el libro de caja\n4. Comparar contra las ventas del día\n5. Si no cuadra, buscar la diferencia antes de cerrar\n\n## Prueba de que se hizo\nFila del día en las hojas EFECTIVO y BANCO.\n\n## Si algo falla\nSi queda diferencia, avisar al Administrador el mismo día.'],
   ['caj','Registro en el libro de caja','principal','','parcial','financiero'],
   ['caj','Preparar el cierre de mes','principal','borrador','parcial','financiero'],
   ['caj','Pagos a proveedores y laboratorio','secundaria','','parcial','proveedores'],
-  ['','Selección y entrenamiento de personal nuevo','principal','','parcial','equipo'],
-  ['','Evaluar proveedores cada trimestre','secundaria','','parcial','proveedores']
+  ['adm','Selección y entrenamiento de personal nuevo','principal','','parcial','equipo'],
+  ['caj','Evaluar proveedores cada trimestre','secundaria','','parcial','proveedores']
  ].map(f=>({id:uid(),cargo:f[0],n:f[1],tipo:f[2],sop:f[3]||(f[6]?'borrador':''),sopTxt:f[6]||'',aut:f[4],ag:f[5]})),
- objetivos:'Unos 25 contactos al día a pacientes antiguos y leads con las 7 reglas de diciembre - Helen\nPromo de control dental a $99.000 hasta el 20 de diciembre - Helen\nPresupuestos sin aceptar: precio 2026 congelado si empiezan antes del 31 de diciembre - Helen\nAbrir espacios de agenda en diciembre - Dr. Rivera\nReportar contactados, agendados, asistieron y $ cada miércoles - Helen'
+ objetivos:'Ventas por encima de 100 millones al mes - Todo el equipo\nMás de 10.000 seguidores en Instagram - Contenido y redes'
 };
-const KEY='panel-empresa-v2';
+const KEY='panel-empresa-v4';
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 if(!S||!S.cargos)S=JSON.parse(JSON.stringify(SEED));
@@ -321,24 +325,40 @@ const P=n=>n==null||!isFinite(n)?'—':Math.round(n)+'%';
 const M=n=>n==null?'—':(n>=1e6?(n/1e6).toLocaleString('es-CO',{maximumFractionDigits:1})+'M':'$'+Math.round(n).toLocaleString('es-CO'));
 if(R&&R.ventas){
  const META=100000000;
- const meses=Object.keys(R.ventas), cur=meses[meses.length-1], prev=meses[meses.length-2];
- const per=R.periodos[cur], dia=per.corte, dias=per.dias;
+ const meses=Object.keys(R.ventas), cur=meses[meses.length-1];
+ const per=R.periodos[cur], dia=per.corte;
  const last=a=>{if(!a)return null;for(let i=a.length-1;i>=0;i--)if(a[i]!=null)return a[i];return null};
  const at=(a,d)=>{if(!a)return null;for(let i=Math.min(d,a.length)-1;i>=0;i--)if(a[i]!=null)return a[i];return null};
- const vCur=at(R.ventas[cur],dia), vPrev=at(R.ventas[prev],dia);
- const lCur=at(R.leads[cur],dia), aCur=at(R.agend[cur],dia);
- const tot=m=>m===cur?vCur:last(R.ventas[m]);
- const anio=meses.reduce((s,m)=>s+(tot(m)||0),0);
- const vs=vPrev?(vCur/vPrev-1)*100:null;
+ const val=(s,m,d)=>d?at(R[s][m],d):last(R[s][m]);
+ const tot=m=>m===cur?at(R.ventas[m],dia):last(R.ventas[m]);
  $('stamp').textContent=' · datos al '+dia+' de '+cur.toLowerCase();
- $('mesTitle').textContent=cur+' '+per.anio+'.';
+ const sel=document.createElement('select');sel.id='periodo';sel.setAttribute('aria-label','Periodo del resumen');
+ sel.style.cssText='font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;margin-top:18px;min-height:40px';
+ sel.innerHTML=meses.slice().reverse().map(m=>'<option value="'+m+'">'+m+' '+R.periodos[m].anio+(m===cur?' (en curso)':'')+'</option>').join('')+'<option value="anual">Resumen anual '+per.anio+'</option>';
+ $('mesTitle').after(sel);
  const k=(t,v,r)=>'<div class="kpi"><div class="k">'+t+'</div><div class="v">'+v+'</div><div class="r">'+r+'</div></div>';
- $('kpis').innerHTML=[
-  k('Ventas del mes',M(vCur),(vs!=null?(vs>=0?'+':'')+Math.round(vs)+'% contra '+prev.toLowerCase()+' al día '+dia:'')),
-  k('Cumplimiento de meta',P(vCur/META*100),'Meta de '+M(META)+' · proyección '+M(vCur/dia*dias)),
-  k('Acumulado del año',M(anio),'Desde '+meses[0].toLowerCase()),
-  k('Leads → citas',N(lCur)+' → '+N(aCur),'Conversión del mes: '+P(lCur?aCur/lCur*100:null))
- ].join('');
+ const draw=()=>{
+  const m=sel.value;
+  if(m==='anual'){
+   const anio=meses.reduce((s,x)=>s+(tot(x)||0),0), cer=meses.filter(x=>x!==cur);
+   const best=cer.map(x=>[x,tot(x)]).sort((a,b)=>b[1]-a[1])[0];
+   const L=meses.reduce((s,x)=>s+((x===cur?at(R.leads[x],dia):last(R.leads[x]))||0),0), A=meses.reduce((s,x)=>s+((x===cur?at(R.agend[x],dia):last(R.agend[x]))||0),0);
+   const sobre=cer.filter(x=>tot(x)>=META).length;
+   $('mesTitle').textContent='Resumen anual '+per.anio+'.';
+   $('kpis').innerHTML=[k('Ventas acumuladas',M(anio),'De '+meses[0].toLowerCase()+' a '+cur.toLowerCase()),k('Promedio mensual',M(cer.reduce((s,x)=>s+tot(x),0)/cer.length),cer.length+' meses cerrados'),k('Mejor mes',M(best[1]),best[0]+' · meses sobre 100M: '+sobre),k('Leads → citas',N(L)+' → '+N(A),'Conversión del año: '+P(L?A/L*100:null))].join('');
+  }else{
+   const p=R.periodos[m], d=m===cur?dia:null, i=meses.indexOf(m), pm=meses[i-1];
+   const v=val('ventas',m,d), l=val('leads',m,d), a=val('agend',m,d), mk=val('mkt',m,d);
+   const pv=pm?(d?at(R.ventas[pm],d):last(R.ventas[pm])):null, vs=pv?(v/pv-1)*100:null;
+   $('mesTitle').textContent=m+' '+p.anio+'.';
+   $('kpis').innerHTML=[
+    k(d?'Ventas al día '+d:'Ventas del mes',M(v),vs!=null?(vs>=0?'+':'')+Math.round(vs)+'% contra '+pm.toLowerCase()+(d?' al mismo día':''):'Primer mes con datos'),
+    k('Meta de 100M',P(v/META*100),d?'Proyección del mes: '+M(v/d*p.dias):(v>=META?'Meta cumplida':'Faltaron '+M(META-v))),
+    k('Ventas de marketing',P(mk!=null&&v?mk/v*100:null),M(mk)+' vienen de pauta'),
+    k('Leads → citas',N(l)+' → '+N(a),'Conversión: '+P(l?a/l*100:null))].join('');
+  }
+ };
+ sel.addEventListener('change',draw);draw();
  const mx=Math.max(...meses.map(m=>tot(m)||0),META);
  $('months').innerHTML=meses.map(m=>'<div class="mo"><em>'+M(tot(m))+'</em><div class="b" style="height:'+((tot(m)||0)/mx*100)+'%"><i style="height:100%;'+(m===cur?'opacity:.45':'')+'"></i></div><small>'+m.slice(0,3)+'</small></div>').join('');
 }
@@ -357,7 +377,7 @@ $('close').addEventListener('click',shut);$('scrim').addEventListener('click',sh
 document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
 const dot=a=>'<i class="dot" style="background:'+AUTC[a]+'"></i>';
 const sopLbl=f=>!f.sop?'<span class="pc">Sin SOP</span>':f.sop==='borrador'?'SOP en borrador':'SOP '+esc(f.sop);
-const allCargos=()=>[{id:'asesor',c:S.asesor.c,p:S.asesor.p,d:'Asesoría'},...S.cargos];
+const allCargos=()=>[{id:'socios',c:'Socios',p:S.socios,d:'Dirección'},{id:'asesor',c:S.asesor.c,p:S.asesor.p,d:'Consultoría'},...S.cargos];
 const cargoOf=id=>allCargos().find(c=>c.id===id);
 
 /* ---------- Organigrama ---------- */
@@ -373,8 +393,7 @@ function renderOrg(){
 }
 $('tree').addEventListener('click',e=>{
  const b=e.target.closest('.node');if(!b)return;
- if(b.dataset.c==='socios'){openD('<div class="dep">Dirección</div><h4>Socios</h4><div class="who">'+esc(S.socios)+'</div><ul class="fl"><li><span class="nm">Definir el rumbo y la meta del negocio</span></li><li><span class="nm">Aprobar inversiones</span></li><li><span class="nm">Recibir el reparto de utilidades</span></li></ul>');return}
- const c=cargoOf(b.dataset.c), fs=S.funciones.filter(f=>f.cargo===c.id).sort((a,b)=>(a.tipo==='principal'?0:1)-(b.tipo==='principal'?0:1));
+  const c=cargoOf(b.dataset.c), fs=S.funciones.filter(f=>f.cargo===c.id).sort((a,b)=>(a.tipo==='principal'?0:1)-(b.tipo==='principal'?0:1));
  openD('<div class="dep">'+esc(c.d)+'</div><h4>'+esc(c.c)+'</h4><div class="who">'+esc(c.p)+'</div><ul class="fl">'
   +(fs.length?fs.map(f=>'<li><span class="ic">'+dot(f.aut)+'</span><span class="nm">'+esc(f.n)+'</span><span class="tg '+(f.tipo==='principal'?'pr':'se')+'">'+(f.tipo==='principal'?'Principal':'Secundaria')+'</span><span class="sop'+(f.sop&&f.sop!=='borrador'?' ok':'')+'">'+sopLbl(f)+'</span></li>').join(''):'<li class="pc">Sin funciones todavía.</li>')
   +'</ul><div class="keys"><span>'+dot('si')+'Automatizable</span><span>'+dot('parcial')+'En parte</span><span>'+dot('no')+'Manual</span></div>');
@@ -384,7 +403,7 @@ $('tree').addEventListener('click',e=>{
 function fcard(f){return '<div class="fcard" draggable="true" data-f="'+f.id+'"><div class="n">'+esc(f.n)+'</div><div class="mt"><span>'+dot(f.aut)+AUTN[f.aut]+'</span><span>'+(f.tipo==='principal'?'Principal':'Secundaria')+'</span><span>'+sopLbl(f)+'</span><span class="ag">'+AGENTES[f.ag]+'</span></div></div>'}
 function renderBoard(){
  const col=(id,t,w,cls)=>{const fs=S.funciones.filter(f=>(f.cargo||'')===id);return '<div class="fcol '+(cls||'')+'" data-c="'+id+'"><h3>'+esc(t)+'<span class="cnt">'+fs.length+'</span></h3><div class="who">'+esc(w)+'</div>'+(fs.length?fs.map(fcard).join(''):'<div class="empty">Suelta aquí una función</div>')+'</div>'};
- $('fboard').innerHTML=col('','Por asignar','Funciones sin dueño','pend')+allCargos().map(c=>col(c.id,c.c,c.p)).join('');
+ $('fboard').innerHTML=allCargos().map(c=>col(c.id,c.c,c.p)).join('')+col('','Por asignar','Funciones sin dueño','pend');
  renderOrg();
 }
 let dragId=null;
@@ -394,7 +413,7 @@ $('fboard').addEventListener('dragover',e=>{const col=e.target.closest('.fcol');
 $('fboard').addEventListener('drop',e=>{const col=e.target.closest('.fcol');if(!col||!dragId)return;e.preventDefault();const f=S.funciones.find(x=>x.id===dragId);dragId=null;if(!f)return;f.cargo=col.dataset.c;save();renderBoard();const c=cargoOf(f.cargo);toast(c?'Asignada a '+c.c:'Movida a Por asignar')});
 $('fboard').addEventListener('click',e=>{const c=e.target.closest('.fcard');if(c)editFn(c.dataset.f)});
 
-const sopTemplate=f=>{const c=cargoOf(f.cargo);return 'SOP · '+f.n+'\nResponsable: '+(c?c.c+' ('+c.p+')':'por asignar')+'\nRelación: '+AGENTES[f.ag]+'\n\nObjetivo: \nCuándo se hace (disparador): \nFrecuencia: \n\nPasos:\n1. \n2. \n3. \n4. \n5. \n\nPrueba de que se hizo (evidencia): \nNúmero que lo mide y meta: \n'+(f.aut!=='no'?'\nQué se puede automatizar: \n':'')};
+const sopTemplate=f=>{const c=cargoOf(f.cargo);const d=new Date();const fe=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return '# '+f.n+'\n**'+S.empresa+' · Versión 1 · '+fe+'**\n\n**Para qué:** \n**Quién:** '+(c?c.c:'por asignar')+' · **Supervisa:** \n**Cuándo:** \n\n## Pasos\n1. \n2. \n3. \n\n## Prueba de que se hizo\n\n\n## Si algo falla\n'+(f.aut!=='no'?'\n\n## Qué se puede automatizar\n':'')};
 function editFn(id){
  const f=id?S.funciones.find(x=>x.id===id):{id:uid(),cargo:'',n:'',tipo:'principal',sop:'',sopTxt:'',aut:'no',ag:'clientes',nuevo:true};
  const opt=(v,t,cur)=>'<option value="'+esc(v)+'"'+(v===cur?' selected':'')+'>'+esc(t)+'</option>';
@@ -405,10 +424,12 @@ function editFn(id){
  +'<div class="two"><label>¿Automatizable?<select name="aut">'+opt('si','Sí',f.aut)+opt('parcial','En parte',f.aut)+opt('no','No, es manual',f.aut)+'</select></label>'
  +'<label>Relación del negocio<select name="ag">'+Object.entries(AGENTES).map(([k,v])=>opt(k,v,f.ag)).join('')+'</select></label></div>'
  +'<label>SOP (código o estado)<select name="sop">'+opt('','Sin SOP',f.sop)+opt('borrador','En borrador',f.sop)+(f.sop&&f.sop!=='borrador'?opt(f.sop,f.sop,f.sop):'')+opt('aprobado','Aprobado',f.sop)+'</select></label>'
- +'<label>Procedimiento<textarea name="sopTxt" placeholder="Pasos del SOP">'+esc(f.sopTxt)+'</textarea></label>'
+ +'<label>Procedimiento (SOP)<textarea name="sopTxt" placeholder="Toca Generar SOP para empezar con el formato">'+esc(f.sopTxt)+'</textarea></label><div class="sopv" id="sopv"></div>'
  +'<div class="act"><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="genSop">Generar SOP</button>'+(f.nuevo?'':'<button class="btn ghost" type="button" id="delFn">Eliminar</button>')+'</span><button class="btn dark" type="submit">Guardar</button></div></form>');
  const form=$('ff');
- $('genSop').addEventListener('click',()=>{const tmp=Object.assign({},f,{n:form.n.value||'Función',cargo:form.cargo.value,ag:form.ag.value,aut:form.aut.value});if(form.sopTxt.value.trim()&&!form.sopTxt.dataset.ok){form.sopTxt.dataset.ok=1;toast('Toca otra vez para reemplazar el texto');return}form.sopTxt.value=sopTemplate(tmp);if(!form.sop.value)form.sop.value='borrador'});
+ const md=t=>esc(t).split('\n').map(l=>l.startsWith('# ')?'<div class="h1">'+l.slice(2)+'</div>':l.startsWith('## ')?'<div class="h2">'+l.slice(3)+'</div>':(l||'&nbsp;')).join('<br>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/<\/div><br>/g,'</div>');
+ const pv=()=>{$('sopv').innerHTML=form.sopTxt.value.trim()?md(form.sopTxt.value):''};pv();form.sopTxt.addEventListener('input',pv);
+ $('genSop').addEventListener('click',()=>{const tmp=Object.assign({},f,{n:form.n.value||'Función',cargo:form.cargo.value,ag:form.ag.value,aut:form.aut.value});if(form.sopTxt.value.trim()&&!form.sopTxt.dataset.ok){form.sopTxt.dataset.ok=1;toast('Toca otra vez para reemplazar el texto');return}form.sopTxt.value=sopTemplate(tmp);pv();if(!form.sop.value)form.sop.value='borrador'});
  if($('delFn'))$('delFn').addEventListener('click',()=>{S.funciones=S.funciones.filter(x=>x.id!==f.id);save();renderBoard();shut();toast('Función eliminada')});
  form.addEventListener('submit',e=>{e.preventDefault();['n','cargo','tipo','aut','ag','sop','sopTxt'].forEach(k=>f[k]=form[k].value.trim?form[k].value.trim():form[k].value);if(!f.n)return;if(f.nuevo){delete f.nuevo;S.funciones.push(f)}save();renderBoard();renderGen();shut();toast('Función guardada')});
  setTimeout(()=>form.n.focus(),250);
@@ -447,16 +468,16 @@ renderBoard();renderGen();
 /* ---------- Metas, social, documentos ---------- */
 const pd='<span class="pc">Por definir</span>';
 const G=[
- ['Negocio','100M de ventas al mes (plan de 120 días; piso 50 a 70M)','Caja rápida con pacientes que ya conocen la clínica','Que funcione sin depender de los dueños'],
+ ['Negocio','Ventas por encima de 100M al mes','Caja rápida con pacientes que ya conocen la clínica','Que funcione sin depender de los dueños'],
  ['Comercial',pd,'Unos 25 contactos al día con las 7 reglas de diciembre','Responder y agendar cada lead el mismo día'],
- ['Marketing',pd,pd,'Medir costo por cita por canal'],
+ ['Marketing','Más de 10.000 seguidores en Instagram',pd,'Medir costo por cita por canal'],
  ['Clínica',pd,'Abrir espacios de agenda en diciembre','Un estándar de servicio igual para todos'],
  ['Administración','Rentabilidad por procedimiento','Cierre de mes antes del día 3 con diferencia 0','Reserva de 10M antes de repartir utilidades'],
  ['Dirección','Funciones principales con SOP aprobado','Estrategia del mes escrita antes del día 5','Máximo 3 prioridades al mes con responsable']
 ];
 $('goals').innerHTML=G.map(g=>'<div class="goal"><h3>'+g[0]+'</h3><dl><dt>Trimestre</dt><dd>'+g[1]+'</dd><dt>Mes</dt><dd>'+g[2]+'</dd><dt>Estrategia</dt><dd>'+g[3]+'</dd></dl></div>').join('');
 const row=(a,b,c)=>'<div class="row"><div class="a">'+a+'</div><div class="b">'+b+'</div><div class="c">'+c+'</div></div>';
-$('socialRows').innerHTML=[['Instagram','Seguidores, visualizaciones y alcance del mes'],['Facebook','Seguidores y visualizaciones del mes'],['TikTok','Seguidores y visualizaciones del mes'],['Posts destacados','Los 3 con más visualizaciones del mes']].map(x=>row(x[0],x[1],'Por conectar')).join('');
+$('socialRows').innerHTML=[['Instagram','Meta: más de 10.000 seguidores · visualizaciones y alcance del mes'],['Facebook','Seguidores y visualizaciones del mes'],['TikTok','Seguidores y visualizaciones del mes'],['Posts destacados','Los 3 con más visualizaciones del mes']].map(x=>row(x[0],x[1],'Por conectar')).join('');
 const L=(t,h)=>'<a href="'+h+'" target="_blank" rel="noopener">'+t+' ↗</a>';
 $('docRows').innerHTML=[
  [L('Cash ledger','https://docs.google.com/spreadsheets/d/1-97oPwrTmnGHeCxT3Q7LCVkGPDuGaLTUntopCGlLfOw/edit'),'Banco, efectivo, cierre y resumen','Finanzas'],
