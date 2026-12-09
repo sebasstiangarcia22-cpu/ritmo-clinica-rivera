@@ -9,108 +9,137 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#f4f5f7;--col:#ebecf0;--card:#fff;--ink:#172b4d;--ink2:#5e6c84;--ink3:#8993a4;--line:#dfe1e6;
-  --blue:#0c66e4;--green:#1f845a;--amber:#b38600;--red:#c9372c;--violet:#6e5dc6;--shadow:0 1px 1px rgba(9,30,66,.2),0 0 1px rgba(9,30,66,.25)}
-@media (prefers-color-scheme:dark){:root{--bg:#1d2125;--col:#101204;--col:#161a1d;--card:#22272b;--ink:#dee4ea;--ink2:#9fadbc;--ink3:#738496;--line:#333b42;
-  --blue:#579dff;--green:#4bce97;--amber:#e2b203;--red:#f87168;--violet:#9f8fef;--shadow:0 1px 1px rgba(0,0,0,.5)}}
+:root{--bg:#fafafa;--card:#fff;--ink:#111;--ink2:#6b6b6b;--ink3:#a3a3a3;--line:#ececec;--soft:#f3f3f3;
+  --accent:#2563eb;--good:#16a34a;--warn:#d97706;--bad:#dc2626}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0f10;--card:#18181a;--ink:#f2f2f2;--ink2:#a1a1a1;--ink3:#6b6b6b;--line:#262628;--soft:#202022;
+  --accent:#60a5fa;--good:#4ade80;--warn:#fbbf24;--bad:#f87171}}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 24px;background:var(--card);border-bottom:1px solid var(--line)}
-.brand b{font-size:16px;display:block}.brand span{color:var(--ink2);font-size:12.5px}
-nav{display:flex;gap:4px;flex-wrap:wrap}
-nav button{font:inherit;font-weight:500;border:0;background:transparent;color:var(--ink2);padding:8px 12px;border-radius:6px;cursor:pointer}
-nav button:hover{background:var(--col)}
-nav button[aria-pressed="true"]{background:var(--blue);color:#fff}
-main{padding:22px 24px 50px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+header{border-bottom:1px solid var(--line);background:var(--card)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px}
+.brand{font-weight:600;font-size:15px}.brand span{color:var(--ink3);font-weight:400;margin-left:8px;font-size:13px}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav button{font:inherit;font-size:14px;border:0;background:transparent;color:var(--ink2);padding:8px 14px;border-radius:999px;cursor:pointer}
+nav button:hover{color:var(--ink)}
+nav button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+main .wrap{padding-top:56px;padding-bottom:80px}
 .view[hidden]{display:none}
-h2{font-size:20px;margin:0}
-.sub{color:var(--ink2);margin:4px 0 18px;max-width:75ch}
-.board{display:flex;gap:12px;overflow-x:auto;align-items:flex-start;padding-bottom:12px}
-.list{background:var(--col);border-radius:12px;padding:10px;flex:0 0 290px;display:flex;flex-direction:column;gap:8px}
-.list-h{display:flex;justify-content:space-between;align-items:center;font-weight:600;padding:4px 6px 2px;font-size:13.5px}
-.list-h small{color:var(--ink3);font-weight:500}
-.card{background:var(--card);border-radius:8px;padding:10px 12px;box-shadow:var(--shadow)}
-.card .t{font-weight:600}
-.card .w{color:var(--ink2);font-size:12.5px}
-.big{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:4px 0}
-.k{font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
-.labels{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}
-.lb{font-size:11px;font-weight:600;padding:1px 8px;border-radius:4px;color:#fff;white-space:nowrap}
-.lb.blue{background:var(--blue)}.lb.green{background:var(--green)}.lb.amber{background:var(--amber)}.lb.red{background:var(--red)}.lb.violet{background:var(--violet)}
-.lb.gray{background:var(--col);color:var(--ink2);border:1px solid var(--line)}
-.meter{height:6px;background:var(--col);border-radius:3px;overflow:hidden;margin-top:6px}.meter span{display:block;height:100%;background:var(--blue)}
-.up{color:var(--green)}.down{color:var(--red)}.pc{color:var(--ink3);font-style:italic}
-.months{display:flex;flex-direction:column;gap:5px;margin-top:6px}
-.mrow{display:grid;grid-template-columns:34px 1fr 54px;gap:8px;align-items:center;font-size:12px}
-.mrow .bar{height:10px;background:var(--col);border-radius:3px;overflow:hidden}.mrow .bar span{display:block;height:100%;background:var(--blue)}
-.mrow b{text-align:right;font-weight:600}
-.fn{border-top:1px solid var(--line);padding-top:7px;margin-top:7px}
-.fn .n{font-size:13px;font-weight:500}
-.fn .m{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}
-.who{display:flex;align-items:center;gap:8px;margin:4px 0 2px}
-.av{width:26px;height:26px;border-radius:50%;background:var(--violet);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;flex:none}
-.filters{display:flex;gap:6px;flex-wrap:wrap;margin:-6px 0 14px}
-.filters button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--card);color:var(--ink2);padding:5px 10px;border-radius:6px;cursor:pointer}
-.filters button[aria-pressed="true"]{border-color:var(--blue);color:var(--blue);font-weight:600}
-.card.hide{display:none}
-a{color:var(--blue)}
-.doc a{font-weight:600;text-decoration:none}.doc a:hover{text-decoration:underline}
-.legend{color:var(--ink2);font-size:12.5px;margin-top:10px}
-footer{color:var(--ink3);font-size:12px;padding:0 24px 30px}
-@media (max-width:600px){main{padding:16px}.list{flex-basis:260px}header{padding:14px 16px}}
+h2{font-size:34px;font-weight:600;letter-spacing:-.03em;line-height:1.15;margin:0;max-width:22ch}
+.lede{color:var(--ink2);font-size:16px;margin:12px 0 0;max-width:60ch}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:48px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 24px}
+.kpi .k{font-size:13px;color:var(--ink2)}
+.kpi .v{font-size:40px;font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:10px 0 12px}
+.kpi .r{font-size:13.5px;color:var(--ink2);line-height:1.45}
+.kpi.alert{border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
+.kpi.alert .v{color:var(--bad)}
+.todo{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;display:flex;gap:18px;align-items:flex-start}
+.todo b{font-size:13px;color:var(--ink2);font-weight:500;white-space:nowrap;padding-top:2px}
+.todo ol{margin:0;padding-left:18px}.todo li{margin:2px 0}
+details{margin-top:28px;border-top:1px solid var(--line);padding-top:18px}
+summary{cursor:pointer;color:var(--ink2);font-size:14px;list-style:none}
+summary::before{content:"+ "}details[open] summary::before{content:"− "}
+.months{display:flex;align-items:flex-end;gap:10px;height:180px;margin-top:22px}
+.mo{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.mo .b{width:100%;max-width:46px;background:var(--soft);border-radius:6px 6px 2px 2px;position:relative}
+.mo .b i{position:absolute;inset:auto 0 0 0;background:var(--accent);border-radius:6px 6px 2px 2px}
+.mo small{font-size:11.5px;color:var(--ink3)}.mo em{font-style:normal;font-size:11.5px;color:var(--ink2)}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:44px}
+.col h3{font-size:13px;font-weight:500;color:var(--ink2);margin:0 0 12px;display:flex;justify-content:space-between}
+.col h3 span{color:var(--ink3)}
+.stack{display:flex;flex-direction:column;gap:10px}
+.cargo{font:inherit;color:inherit;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 15px;cursor:pointer;transition:border-color .15s,transform .15s}
+.cargo:hover{border-color:var(--ink3);transform:translateY(-1px)}
+.cargo:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cargo .t{font-weight:600;font-size:14.5px;line-height:1.3}
+.cargo .p{color:var(--ink2);font-size:13px;margin-top:2px}
+.cargo .m{display:flex;flex-wrap:wrap;gap:4px 10px;white-space:nowrap;margin-top:10px;font-size:12px;color:var(--ink3)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px;font-size:13px;color:var(--ink2)}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .2s;z-index:10}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--card);z-index:11;transform:translateX(100%);transition:transform .25s ease;padding:34px 32px;overflow-y:auto;border-left:1px solid var(--line)}
+.drawer.on{transform:none}
+.drawer .x{position:absolute;top:18px;right:18px;font:inherit;font-size:22px;border:0;background:transparent;color:var(--ink2);cursor:pointer;width:40px;height:40px;border-radius:50%}
+.drawer .x:hover{background:var(--soft)}
+.drawer .dep{font-size:13px;color:var(--ink3)}
+.drawer h4{font-size:24px;font-weight:600;letter-spacing:-.02em;margin:4px 0 2px}
+.drawer .who{color:var(--ink2)}
+.drawer .grp{font-size:12px;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em;margin:28px 0 8px}
+.fn{padding:14px 0;border-top:1px solid var(--line)}
+.fn .n{font-weight:500}
+.fn .tags{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:12.5px;color:var(--ink2)}
+.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:44px}
+.goal{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.goal h3{margin:0 0 14px;font-size:16px;font-weight:600}
+.goal dl{margin:0;display:grid;grid-template-columns:86px 1fr;gap:10px 14px;font-size:14px}
+.goal dt{color:var(--ink3);font-size:13px}.goal dd{margin:0}
+.pc{color:var(--ink3)}
+.rows{margin-top:44px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:200px 1fr auto;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row .a{font-weight:500}.row .b{color:var(--ink2);font-size:14px}.row .c{font-size:13px;color:var(--ink3)}
+.row a{color:var(--accent);text-decoration:none;font-size:14px}.row a:hover{text-decoration:underline}
+footer .wrap{color:var(--ink3);font-size:12.5px;padding-bottom:40px}
+@media (max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.wrap{padding:0 18px}main .wrap{padding-top:34px}h2{font-size:27px}.kpis,.board{grid-template-columns:1fr}.row{grid-template-columns:1fr}.todo{flex-direction:column}}
+@media (prefers-reduced-motion:reduce){.drawer,.scrim,.cargo{transition:none}}
 </style>
 </head>
 <body>
-<header>
-  <div class="brand"><b>Clínica Dr. Daniel Rivera</b><span id="stamp"></span></div>
+<header><div class="wrap">
+  <div class="brand">Clínica Dr. Daniel Rivera<span id="stamp"></span></div>
   <nav id="tabs">
-    <button data-v="principal" aria-pressed="true">Panel principal</button>
-    <button data-v="organigrama" aria-pressed="false">Organigrama y funciones</button>
+    <button data-v="principal" aria-pressed="true">Resumen</button>
+    <button data-v="organigrama" aria-pressed="false">Organigrama</button>
     <button data-v="metas" aria-pressed="false">Metas</button>
     <button data-v="social" aria-pressed="false">Social media</button>
     <button data-v="docs" aria-pressed="false">Documentos</button>
   </nav>
-</header>
+</div></header>
 
-<main>
+<main><div class="wrap">
   <section class="view" id="principal">
-    <h2>Panel principal</h2>
-    <p class="sub" id="verdict"></p>
-    <div class="board" id="board-principal"></div>
+    <h2 id="headline"></h2>
+    <p class="lede" id="lede"></p>
+    <div class="kpis" id="kpis"></div>
+    <div class="todo"><b>Qué hacer esta semana</b><ol>
+      <li>Llamar el mismo día a cada lead nuevo y ofrecer 2 horarios concretos.</li>
+      <li>Hacer seguimiento a todos los presupuestos sin aceptar con el precio 2026 congelado.</li>
+      <li>Medir asistencia a la valoración para saber dónde se pierde el paciente.</li>
+    </ol></div>
+    <details><summary>Ver ventas mes a mes</summary><div class="months" id="months"></div></details>
   </section>
 
   <section class="view" id="organigrama" hidden>
-    <h2>Organigrama y funciones</h2>
-    <p class="sub">Un tablero por departamento. Cada tarjeta es un cargo con la persona que lo ocupa y sus funciones: principal o secundaria, su SOP y si se puede automatizar.</p>
-    <div class="filters" id="ofilter">
-      <button data-f="todas" aria-pressed="true">Todas las funciones</button>
-      <button data-f="principal" aria-pressed="false">Solo principales</button>
-      <button data-f="si" aria-pressed="false">Automatizables</button>
-      <button data-f="sinsop" aria-pressed="false">Sin SOP</button>
-    </div>
-    <div class="board" id="board-org"></div>
-    <p class="legend" id="org-sum"></p>
+    <h2>Quién hace qué en la clínica.</h2>
+    <p class="lede" id="orgLede"></p>
+    <div class="board" id="board"></div>
+    <div class="legend"><span><i class="dot" style="background:var(--good)"></i>Automatizable</span><span><i class="dot" style="background:var(--warn)"></i>En parte</span><span><i class="dot" style="background:var(--ink3)"></i>Manual</span><span>Toca un cargo para ver sus funciones.</span></div>
   </section>
 
   <section class="view" id="metas" hidden>
-    <h2>Metas y estrategias</h2>
-    <p class="sub">Meta del trimestre y del mes por departamento, con la estrategia principal. Lo marcado "por definir" se completa en la estrategia mensual con socios.</p>
-    <div class="board" id="board-metas"></div>
+    <h2>Metas por departamento.</h2>
+    <p class="lede">Una meta del trimestre, una del mes y la estrategia principal. Lo que dice "por definir" se decide en la estrategia mensual con socios.</p>
+    <div class="goals" id="goals"></div>
   </section>
 
   <section class="view" id="social" hidden>
-    <h2>Social media</h2>
-    <p class="sub">Se alimenta con los datos de las cuentas de la clínica. Mientras no estén conectadas, los campos quedan vacíos.</p>
-    <div class="board" id="board-social"></div>
+    <h2>Social media.</h2>
+    <p class="lede">Se alimenta con los datos de las cuentas de la clínica. Responsable: Valeria.</p>
+    <div class="rows" id="socialRows"></div>
   </section>
 
   <section class="view" id="docs" hidden>
-    <h2>Documentos importantes</h2>
-    <p class="sub">Todo lo que el equipo necesita a mano, en un solo lugar.</p>
-    <div class="board" id="board-docs"></div>
+    <h2>Documentos importantes.</h2>
+    <p class="lede">Lo que el equipo necesita a mano, en un solo lugar.</p>
+    <div class="rows" id="docRows"></div>
   </section>
-</main>
-<footer>Cappa · Ventas, leads y agendas desde la hoja Overview 2026, actualizadas de lunes a sábado.</footer>
+</div></main>
+<footer><div class="wrap">Cappa · Ventas, leads y agendas de la hoja Overview 2026, actualizadas de lunes a sábado.</div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-modal="true"><button class="x" id="close" aria-label="Cerrar">×</button><div id="drawerBody"></div></aside>
 
 <script src="data.js"></script>
 <script>
@@ -124,50 +153,27 @@ const at=(a,d)=>{if(!a)return null;for(let i=Math.min(d,a.length)-1;i>=0;i--)if(
 const M=n=>n==null?'—':(n>=1e6?(n/1e6).toLocaleString('es-CO',{maximumFractionDigits:1})+'M':'$'+Math.round(n).toLocaleString('es-CO'));
 const N=n=>n==null?'—':Math.round(n).toLocaleString('es-CO');
 const P=n=>n==null||!isFinite(n)?'—':Math.round(n)+'%';
-const card=(h)=>'<div class="card">'+h+'</div>';
-const list=(t,sub,cards)=>'<div class="list"><div class="list-h">'+t+'<small>'+(sub||'')+'</small></div>'+cards.join('')+'</div>';
-const lb=(t,c)=>'<span class="lb '+c+'">'+t+'</span>';
+$('stamp').textContent='· datos al '+dia+' de '+cur.toLowerCase();
 
-$('stamp').textContent='Datos al '+dia+' de '+cur.toLowerCase()+' '+per.anio+' · actualizado '+(R.actualizado||'');
-
-/* ---------- Panel principal ---------- */
-const vCur=at(R.ventas[cur],dia), vPrevSame=at(R.ventas[prev],dia);
+/* Resumen */
+const vCur=at(R.ventas[cur],dia), vPrev=at(R.ventas[prev],dia);
 const lCur=at(R.leads[cur],dia), aCur=at(R.agend[cur],dia), lPrev=at(R.leads[prev],dia), aPrev=at(R.agend[prev],dia);
 const tot=m=>m===cur?vCur:last(R.ventas[m]);
 const anio=meses.reduce((s,m)=>s+(tot(m)||0),0);
-const cerrados=meses.filter(m=>m!==cur);
-const prom=cerrados.reduce((s,m)=>s+(tot(m)||0),0)/cerrados.length;
-const best=cerrados.map(m=>[m,tot(m)]).sort((a,b)=>b[1]-a[1])[0];
-const proy=vCur/dia*dias;
-const leadsAnio=meses.reduce((s,m)=>s+((m===cur?lCur:last(R.leads[m]))||0),0);
-const agAnio=meses.reduce((s,m)=>s+((m===cur?aCur:last(R.agend[m]))||0),0);
-const mkAnio=meses.reduce((s,m)=>s+((m===cur?at(R.mkt[m],dia):last(R.mkt[m]))||0),0);
-const vs=vPrevSame?(vCur/vPrevSame-1)*100:null;
-$('verdict').textContent=cur+' lleva '+M(vCur)+' al día '+dia+(vs!=null?' ('+(vs>=0?'+':'')+Math.round(vs)+'% contra '+prev.toLowerCase()+' al mismo día)':'')+'. En el año van '+M(anio)+' desde '+meses[0].toLowerCase()+'.';
-const maxM=Math.max(...meses.map(m=>tot(m)||0),META);
-const rows=meses.map(m=>'<div class="mrow"><span>'+m.slice(0,3)+'</span><div class="bar"><span style="width:'+((tot(m)||0)/maxM*100)+'%;'+(m===cur?'opacity:.5':'')+'"></span></div><b>'+M(tot(m))+'</b></div>').join('');
-$('board-principal').innerHTML=[
- list('Este mes',cur,[
-  card('<div class="k">Ventas del mes</div><div class="big">'+M(vCur)+'</div><div class="w">Meta 100M · llevamos '+P(vCur/META*100)+'</div><div class="meter"><span style="width:'+Math.min(100,vCur/META*100)+'%"></span></div>'),
-  card('<div class="k">Proyección al cierre</div><div class="big">'+M(proy)+'</div><div class="w">Si sigue el ritmo de '+dia+' de '+dias+' días</div>'),
-  card('<div class="k">Contra '+prev.toLowerCase()+' al día '+dia+'</div><div class="big '+(vs>=0?'up':'down')+'">'+(vs>=0?'+':'')+P(vs)+'</div><div class="w">'+prev+' llevaba '+M(vPrevSame)+'</div>')
- ]),
- list('Año '+per.anio,'desde '+meses[0].toLowerCase(),[
-  card('<div class="k">Ventas acumuladas</div><div class="big">'+M(anio)+'</div><div class="w">'+meses.length+' meses · promedio '+M(prom)+' por mes cerrado</div>'),
-  card('<div class="k">Mejor mes</div><div class="big">'+M(best[1])+'</div><div class="w">'+best[0]+'</div>'),
-  card('<div class="k">Ventas por mes</div><div class="months">'+rows+'</div>')
- ]),
- list('Embudo','',[
-  card('<div class="k">Leads del mes</div><div class="big '+(lCur>=lPrev?'up':'down')+'">'+N(lCur)+'</div><div class="w">'+prev+' al día '+dia+': '+N(lPrev)+'</div>'),
-  card('<div class="k">Citas agendadas</div><div class="big '+(aCur>=aPrev?'up':'down')+'">'+N(aCur)+'</div><div class="w">'+prev+' al día '+dia+': '+N(aPrev)+'</div>'),
-  card('<div class="k">Lead → agenda</div><div class="big">'+P(lCur?aCur/lCur*100:null)+'</div><div class="w">En el año: '+P(agAnio/leadsAnio*100)+' ('+N(agAnio)+' agendas de '+N(leadsAnio)+' leads)</div>'),
-  card('<div class="k">Ventas que vienen de marketing</div><div class="big">'+P(mkAnio/anio*100)+'</div><div class="w">Acumulado del año</div>')
- ]),
- list('Por medir','',[
-  ['Asistencia a la valoración'],['Presupuestos aceptados'],['Ticket promedio'],['Costo por lead y por agenda'],['Utilidad del mes'],['Caja cuadrada en 0']
- ].map(x=>card('<div class="t">'+x[0]+'</div><div class="w pc">Por confirmar</div>')))
+const cerr=meses.filter(m=>m!==cur), prom=cerr.reduce((s,m)=>s+tot(m),0)/cerr.length;
+const proy=vCur/dia*dias, conv=lCur?aCur/lCur*100:null, convPrev=lPrev?aPrev/lPrev*100:null;
+const vs=vPrev?(vCur/vPrev-1)*100:null;
+$('headline').textContent='Llegan más leads, pero agendan menos.';
+$('lede').textContent=cur+' va '+(vs>=0?'por encima':'por debajo')+' de '+prev.toLowerCase()+' en ventas, y los leads casi se duplicaron. El problema está entre el lead y la cita: ahí es donde hay que trabajar.';
+const k=(t,v,r,cls)=>'<div class="kpi '+(cls||'')+'"><div class="k">'+t+'</div><div class="v">'+v+'</div><div class="r">'+r+'</div></div>';
+$('kpis').innerHTML=[
+ k('Ventas de '+cur.toLowerCase(),M(vCur),(vs>=0?'+':'')+Math.round(vs)+'% contra '+prev.toLowerCase()+' al día '+dia+'.'),
+ k('Meta del mes',P(vCur/META*100),'De 100M. Al ritmo actual cerraría en '+M(proy)+'.'),
+ k('Acumulado del año',M(anio),'Desde '+meses[0].toLowerCase()+'. Promedio de '+M(prom)+' por mes.'),
+ k('Lead → cita',P(conv),N(aCur)+' citas de '+N(lCur)+' leads. En '+prev.toLowerCase()+' era '+P(convPrev)+'.','alert')
 ].join('');
-
+const mx=Math.max(...meses.map(m=>tot(m)||0),META);
+$('months').innerHTML=meses.map(m=>'<div class="mo"><em>'+M(tot(m))+'</em><div class="b" style="height:'+((tot(m)||0)/mx*100)+'%"><i style="height:100%;'+(m===cur?'opacity:.45':'')+'"></i></div><small>'+m.slice(0,3)+'</small></div>').join('');
 /* ---------- Organigrama ---------- */
 // [nombre, tipo, sop, automatizable: si | parcial | no]
 const D=[
@@ -194,54 +200,55 @@ const D=[
   {c:'Administración y caja',p:'Helen',f:[['Cuadre de caja diario','principal','FIN-001',"parcial"],['Registro en el cash ledger','principal','',"parcial"],['Preparar el cierre de mes','principal','En borrador',"parcial"],['Pagos a proveedores y laboratorio','secundaria','',"parcial"]]}
  ]}
 ];
-const AUT={si:['Automatizable','green'],parcial:['En parte','amber'],no:['No automatizable','gray']};
-const ini=p=>p.replace(/\(.*?\)/g,'').split(/[ ·]+/).filter(w=>/^[A-ZÁÉÍÓÚ]/.test(w)&&w!=='Dr.').slice(0,2).map(w=>w[0]).join('')||'?';
-function renderOrg(f){
-  $('board-org').innerHTML=D.map(dep=>list(dep.d,dep.cargos.length+' cargos',dep.cargos.map(c=>{
-    const fs=c.f.filter(x=>f==='todas'||(f==='principal'&&x[1]==='principal')||(f==='si'&&x[3]!=='no')||(f==='sinsop'&&!x[2]));
-    return '<div class="card'+(fs.length?'':' hide')+'"><div class="t">'+c.c+'</div><div class="who"><span class="av">'+ini(c.p)+'</span><span class="w">'+c.p+'</span></div>'
-     +fs.map(x=>'<div class="fn"><div class="n">'+x[0]+'</div><div class="m">'+lb(x[1]==='principal'?'Principal':'Secundaria',x[1]==='principal'?'blue':'violet')+lb(x[2]?'SOP: '+x[2]:'Sin SOP',x[2]?(x[2]==='En borrador'?'amber':'green'):'red')+lb(AUT[x[3]][0],AUT[x[3]][1])+'</div></div>').join('')+'</div>'})
-  )).join('');
-}
-renderOrg('todas');
+const AUT={si:['Automatizable','var(--good)'],parcial:['En parte','var(--warn)'],no:['Manual','var(--ink3)']};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let idx=[];
+$('board').innerHTML=D.map(dep=>'<div class="col"><h3>'+dep.d+'<span>'+dep.cargos.length+'</span></h3><div class="stack">'+dep.cargos.map(c=>{
+  const i=idx.push([dep.d,c])-1, au=c.f.filter(x=>x[3]==='si').length, sop=c.f.filter(x=>x[2]).length;
+  return '<button class="cargo" data-i="'+i+'"><div class="t">'+esc(c.c)+'</div><div class="p">'+esc(c.p)+'</div><div class="m"><span>'+c.f.length+' funciones</span>'+(au?'<span><i class="dot" style="background:var(--good)"></i>'+au+'</span>':'')+'<span>'+(sop?sop+' con SOP':'sin SOP')+'</span></div></button>'}).join('')+'</div></div>').join('');
 const allF=D.flatMap(d=>d.cargos.flatMap(c=>c.f));
-$('org-sum').textContent=D.reduce((s,d)=>s+d.cargos.length,0)+' cargos · '+allF.length+' funciones · '+allF.filter(x=>x[1]==='principal').length+' principales · '+allF.filter(x=>x[2]).length+' con SOP o borrador · '+allF.filter(x=>x[3]==='si').length+' automatizables y '+allF.filter(x=>x[3]==='parcial').length+' en parte. Clasificación en borrador para validar con los socios.';
-$('ofilter').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('ofilter').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderOrg(b.dataset.f)});
+$('orgLede').textContent=idx.length+' cargos y '+allF.length+' funciones. Solo '+allF.filter(x=>x[2]).length+' tienen SOP o borrador, y '+allF.filter(x=>x[3]==='si').length+' se pueden automatizar ya. Helen ocupa 3 cargos: es el punto que más depende de una persona.';
+const fnHtml=x=>'<div class="fn"><div class="n">'+esc(x[0])+'</div><div class="tags"><span>'+(x[2]?'SOP: '+esc(x[2]):'<span class="pc">Sin SOP</span>')+'</span><span><i class="dot" style="background:'+AUT[x[3]][1]+'"></i>'+AUT[x[3]][0]+'</span></div></div>';
+const open=i=>{const [d,c]=idx[i];const pr=c.f.filter(x=>x[1]==='principal'),se=c.f.filter(x=>x[1]!=='principal');
+  $('drawerBody').innerHTML='<div class="dep">'+esc(d)+'</div><h4>'+esc(c.c)+'</h4><div class="who">'+esc(c.p)+'</div>'
+   +(pr.length?'<div class="grp">Funciones principales</div>'+pr.map(fnHtml).join(''):'')+(se.length?'<div class="grp">Funciones secundarias</div>'+se.map(fnHtml).join(''):'');
+  $('drawer').classList.add('on');$('scrim').classList.add('on');$('drawer').setAttribute('aria-hidden','false');$('close').focus()};
+const shut=()=>{$('drawer').classList.remove('on');$('scrim').classList.remove('on');$('drawer').setAttribute('aria-hidden','true')};
+$('board').addEventListener('click',e=>{const b=e.target.closest('.cargo');if(b)open(+b.dataset.i)});
+$('close').addEventListener('click',shut);$('scrim').addEventListener('click',shut);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
 
-/* ---------- Metas ---------- */
-const meta=(k,t,w,c)=>card('<div class="labels">'+lb(k,c)+'</div><div class="t">'+t+'</div>'+(w?'<div class="w">'+w+'</div>':''));
+/* Metas */
 const pd='<span class="pc">Por definir</span>';
-$('board-metas').innerHTML=[
- list('Principales','',[meta('Plan 120 días','100M de ventas al mes','Piso de 50 a 70M · octubre cerró en 71,6M','blue'),meta('Diciembre','Caja rápida con pacientes que ya nos conocen','Llevamos '+M(vCur)+' al día '+dia,'green'),meta('De fondo','Que la clínica funcione sin depender del Doctor ni de los socios','','violet')]),
- list('Dirección','',[meta('Trimestre','Funciones principales con SOP aprobado',pd,'blue'),meta('Mes','Nota de estrategia del mes antes del día 5','Máximo 3 prioridades con responsable','green')]),
- list('Comercial','',[meta('Trimestre',pd,'','blue'),meta('Mes','Unos 25 contactos al día con las 7 reglas de diciembre','Seguimiento, llamadas, control a $99.000, blanqueamiento, presupuesto congelado, referido y bono de regalo','green'),meta('Indicador','Contactados · agendados · asistieron · $','Se reporta cada miércoles','amber')]),
- list('Marketing','',[meta('Trimestre',pd,'','blue'),meta('Mes',pd,'','green'),meta('Indicador','Leads y citas agendadas por canal','Leads '+N(lCur)+' · agendas '+N(aCur)+' en '+cur.toLowerCase(),'amber')]),
- list('Clínica','',[meta('Mes','Abrir espacios de agenda en diciembre','Dr. Rivera','green'),meta('Trimestre',pd,'','blue')]),
- list('Administración','',[meta('Mes','Cierre antes del día 3 con diferencia 0','Reserva de 10M antes de repartir','green'),meta('Trimestre','Análisis de rentabilidad por procedimiento','Tarea en curso','blue')])
-].join('');
+const G=[
+ ['Clínica completa','100M de ventas al mes (plan de 120 días)','Caja rápida con pacientes que ya nos conocen','Que funcione sin depender del Doctor ni de los socios'],
+ ['Comercial',pd,'Unos 25 contactos al día con las 7 reglas de diciembre','Subir lead → cita: llamar el mismo día y ofrecer 2 horarios'],
+ ['Marketing',pd,pd,'Medir costo por cita agendada por canal, no solo por lead'],
+ ['Clínica',pd,'Abrir espacios de agenda en diciembre','Plantilla única de presupuesto y plan de tratamiento'],
+ ['Administración','Rentabilidad por procedimiento','Cierre antes del día 3 con diferencia 0','Reserva de 10M antes de repartir'],
+ ['Dirección','Funciones principales con SOP aprobado','Nota de estrategia del mes antes del día 5','Máximo 3 prioridades al mes, cada una con responsable']
+];
+$('goals').innerHTML=G.map(g=>'<div class="goal"><h3>'+g[0]+'</h3><dl><dt>Trimestre</dt><dd>'+g[1]+'</dd><dt>Mes</dt><dd>'+g[2]+'</dd><dt>Estrategia</dt><dd>'+g[3]+'</dd></dl></div>').join('');
 
-/* ---------- Social ---------- */
-const sc=(t,w)=>card('<div class="t">'+t+'</div><div class="w pc">'+w+'</div>');
-$('board-social').innerHTML=[
- list('Instagram','',[sc('Seguidores','Por conectar'),sc('Visualizaciones del mes','Por conectar'),sc('Alcance','Por conectar')]),
- list('Facebook','',[sc('Seguidores','Por conectar'),sc('Visualizaciones del mes','Por conectar')]),
- list('TikTok','',[sc('Seguidores','Por conectar'),sc('Visualizaciones del mes','Por conectar')]),
- list('Posts destacados','del mes',[sc('Sin datos todavía','Aquí aparecerán los 3 posts con más visualizaciones')]),
- list('Responsable','',[card('<div class="who"><span class="av">V</span><span>Valeria · Contenido y redes</span></div>')])
-].join('');
+/* Social y documentos */
+const row=(a,b,c)=>'<div class="row"><div class="a">'+a+'</div><div class="b">'+b+'</div><div class="c">'+c+'</div></div>';
+$('socialRows').innerHTML=[['Instagram','Seguidores, visualizaciones y alcance del mes'],['Facebook','Seguidores y visualizaciones del mes'],['TikTok','Seguidores y visualizaciones del mes'],['Posts destacados','Los 3 con más visualizaciones del mes']].map(x=>row(x[0],x[1],'Por conectar')).join('');
+const L=(t,h)=>'<a href="'+h+'" target="_blank" rel="noopener">'+t+' ↗</a>';
+$('docRows').innerHTML=[
+ [L('Cash ledger','https://docs.google.com/spreadsheets/d/1-97oPwrTmnGHeCxT3Q7LCVkGPDuGaLTUntopCGlLfOw/edit'),'Banco, efectivo, cierre y resumen','Finanzas'],
+ [L('Performance','https://docs.google.com/spreadsheets/d/1rJbS_186zEE4BhXN00MGdJhqNESi73U30ELeQgmj1g4/edit'),'Resultados mensuales de marketing por canal','Marketing'],
+ [L('Ritmo de ventas','index.html'),'El mes contra el mismo día de cada mes','Tablero'],
+ ['FIN-001 Cuadre de caja diario','Helen','SOP'],
+ ['Cierre de mes y reparto de utilidades','En borrador','SOP'],
+ ['Reunión de marketing y ventas','En borrador · acta semanal','SOP'],
+ ['Reglas para agendar pacientes','Diciembre · responsable Helen','Plan'],
+ ['Plan de 120 días','Meta de 100M al mes','Plan']
+].map(x=>row(...x)).join('');
 
-/* ---------- Documentos ---------- */
-const doc=(t,w,href,k,c)=>card('<div class="labels">'+lb(k,c)+'</div><div class="doc">'+(href?'<a href="'+href+'" target="_blank" rel="noopener">'+t+' ↗</a>':'<b>'+t+'</b>')+'</div><div class="w">'+w+'</div>');
-$('board-docs').innerHTML=[
- list('Números','',[doc('Cash ledger','Banco, efectivo, cierre y resumen de la clínica','https://docs.google.com/spreadsheets/d/1-97oPwrTmnGHeCxT3Q7LCVkGPDuGaLTUntopCGlLfOw/edit','Finanzas','green'),doc('Performance','Reporte mensual de marketing por canal','https://docs.google.com/spreadsheets/d/1rJbS_186zEE4BhXN00MGdJhqNESi73U30ELeQgmj1g4/edit','Marketing','blue'),doc('Ritmo de ventas','Cómo va el mes contra el mismo día de cada mes','index.html','Tablero','violet')]),
- list('Procedimientos (SOP)','',[doc('FIN-001 Cuadre de caja diario','Helen · Administración y caja','','SOP','green'),doc('Cierre de mes y reparto de utilidades','En borrador','','SOP','amber'),doc('Reunión de marketing y ventas','En borrador','','SOP','amber')]),
- list('Planes y reportes','',[doc('Plan de 120 días','Meta de 100M al mes','','Plan','blue'),doc('Reglas para agendar pacientes · diciembre','7 reglas, responsable Helen','','Plan','blue'),doc('Reporte semanal','Acta de la reunión del miércoles','','Plantilla','violet')])
-].join('');
-
-/* ---------- Tabs ---------- */
+/* Tabs */
 const views=['principal','organigrama','metas','social','docs'];
-const show=v=>{if(!views.includes(v))v='principal';views.forEach(x=>$(x).hidden=x!==v);$('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))};
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;location.hash=b.dataset.v});
+const show=v=>{if(!views.includes(v))v='principal';views.forEach(x=>$(x).hidden=x!==v);$('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));shut()};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.v});
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 show(location.hash.slice(1));
 }
