@@ -55,7 +55,7 @@ summary::before{content:"+ "}details[open] summary::before{content:"− "}
 .cargo .t{font-weight:600;font-size:14.5px;line-height:1.3}
 .cargo .p{color:var(--ink2);font-size:13px;margin-top:2px}
 .cargo .m{display:flex;flex-wrap:wrap;gap:4px 10px;white-space:nowrap;margin-top:10px;font-size:12px;color:var(--ink3)}
-.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:1px}
 .legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px;font-size:13px;color:var(--ink2)}
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .2s;z-index:10}
 .scrim.on{opacity:1;pointer-events:auto}
@@ -84,6 +84,31 @@ footer .wrap{color:var(--ink3);font-size:12.5px;padding-bottom:40px}
 @media (max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.wrap{padding:0 18px}main .wrap{padding-top:34px}h2{font-size:27px}.kpis,.board{grid-template-columns:1fr}.row{grid-template-columns:1fr}.todo{flex-direction:column}}
 @media (prefers-reduced-motion:reduce){.drawer,.scrim,.cargo{transition:none}}
+
+.tree{margin-top:48px;overflow-x:auto;padding-bottom:10px}
+.tree-in{min-width:900px;display:flex;flex-direction:column;align-items:center}
+.node{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;cursor:pointer;text-align:center;transition:border-color .15s,box-shadow .15s;width:100%}
+.node:hover{border-color:var(--ink);box-shadow:0 6px 18px -10px rgba(0,0,0,.25)}
+.node:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.node .t{font-weight:600;font-size:14px;line-height:1.3}
+.node .p{color:var(--ink2);font-size:12.5px;margin-top:2px}
+.node.root{width:260px;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.node.root .p{color:var(--ink3)}
+.vline{width:1px;height:28px;background:var(--line);margin:0 auto}
+.branches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;width:100%;position:relative;padding-top:28px}
+.branches:before{content:"";position:absolute;top:0;left:10%;right:10%;border-top:1px solid var(--line)}
+.branch{display:flex;flex-direction:column;align-items:center;position:relative}
+.branch:before{content:"";position:absolute;top:-28px;left:50%;height:28px;border-left:1px solid var(--line)}
+.dlabel{font-size:12px;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.branch .node+.vline{height:12px}
+.fl{list-style:none;margin:20px 0 0;padding:0}
+.fl li{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.fl .nm{flex:1}
+.tg{font-size:11px;font-weight:600;border-radius:4px;padding:1px 7px;white-space:nowrap}
+.tg.pr{background:var(--ink);color:var(--bg)}.tg.se{background:var(--soft);color:var(--ink2)}
+.ic{width:22px;text-align:center;font-size:14px;flex:none}
+.sop{font-size:12.5px;white-space:nowrap;color:var(--ink3)}.sop.ok{color:var(--good)}
+.keys{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2);margin-top:26px}
 </style>
 </head>
 <body>
@@ -114,8 +139,8 @@ footer .wrap{color:var(--ink3);font-size:12.5px;padding-bottom:40px}
   <section class="view" id="organigrama" hidden>
     <h2>Quién hace qué en la clínica.</h2>
     <p class="lede" id="orgLede"></p>
-    <div class="board" id="board"></div>
-    <div class="legend"><span><i class="dot" style="background:var(--good)"></i>Automatizable</span><span><i class="dot" style="background:var(--warn)"></i>En parte</span><span><i class="dot" style="background:var(--ink3)"></i>Manual</span><span>Toca un cargo para ver sus funciones.</span></div>
+    <div class="tree"><div class="tree-in" id="tree"></div></div>
+    <div class="keys" id="orgKeys"></div>
   </section>
 
   <section class="view" id="metas" hidden>
@@ -200,21 +225,25 @@ const D=[
   {c:'Administración y caja',p:'Helen',f:[['Cuadre de caja diario','principal','FIN-001',"parcial"],['Registro en el cash ledger','principal','',"parcial"],['Preparar el cierre de mes','principal','En borrador',"parcial"],['Pagos a proveedores y laboratorio','secundaria','',"parcial"]]}
  ]}
 ];
-const AUT={si:['Automatizable','var(--good)'],parcial:['En parte','var(--warn)'],no:['Manual','var(--ink3)']};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const IC={si:'<i class="dot" style="background:var(--good)"></i>',parcial:'<i class="dot" style="background:var(--warn)"></i>',no:'<i class="dot" style="background:var(--line)"></i>'}, IT={si:'Automatizable',parcial:'Automatizable en parte',no:'Manual'};
 let idx=[];
-$('board').innerHTML=D.map(dep=>'<div class="col"><h3>'+dep.d+'<span>'+dep.cargos.length+'</span></h3><div class="stack">'+dep.cargos.map(c=>{
-  const i=idx.push([dep.d,c])-1, au=c.f.filter(x=>x[3]==='si').length, sop=c.f.filter(x=>x[2]).length;
-  return '<button class="cargo" data-i="'+i+'"><div class="t">'+esc(c.c)+'</div><div class="p">'+esc(c.p)+'</div><div class="m"><span>'+c.f.length+' funciones</span>'+(au?'<span><i class="dot" style="background:var(--good)"></i>'+au+'</span>':'')+'<span>'+(sop?sop+' con SOP':'sin SOP')+'</span></div></button>'}).join('')+'</div></div>').join('');
+const LEG='<span>'+IC.si+'Automatizable</span><span>'+IC.parcial+'En parte</span><span>'+IC.no+'Manual</span>';
+$('orgKeys').innerHTML='<span>Toca un cargo para ver sus funciones</span>'+LEG;
+const nd=(d,c,cls)=>{const i=idx.push([d,c])-1;return '<button class="node '+(cls||'')+'" data-i="'+i+'"><div class="t">'+esc(c.c)+'</div><div class="p">'+esc(c.p)+'</div></button>'};
+const socios=D[0].cargos[0];
+const deps=D.map((d,k)=>({d:d.d,cargos:k===0?d.cargos.slice(1):d.cargos}));
+$('tree').innerHTML=nd('Dirección',socios,'root')+'<div class="vline"></div><div class="branches">'
+ +deps.map(d=>'<div class="branch"><div class="dlabel">'+esc(d.d)+'</div>'+d.cargos.map(c=>nd(d.d,c)).join('<div class="vline"></div>')+'</div>').join('')+'</div>';
 const allF=D.flatMap(d=>d.cargos.flatMap(c=>c.f));
 $('orgLede').textContent=idx.length+' cargos y '+allF.length+' funciones. Solo '+allF.filter(x=>x[2]).length+' tienen SOP o borrador, y '+allF.filter(x=>x[3]==='si').length+' se pueden automatizar ya. Helen ocupa 3 cargos: es el punto que más depende de una persona.';
-const fnHtml=x=>'<div class="fn"><div class="n">'+esc(x[0])+'</div><div class="tags"><span>'+(x[2]?'SOP: '+esc(x[2]):'<span class="pc">Sin SOP</span>')+'</span><span><i class="dot" style="background:'+AUT[x[3]][1]+'"></i>'+AUT[x[3]][0]+'</span></div></div>';
-const open=i=>{const [d,c]=idx[i];const pr=c.f.filter(x=>x[1]==='principal'),se=c.f.filter(x=>x[1]!=='principal');
-  $('drawerBody').innerHTML='<div class="dep">'+esc(d)+'</div><h4>'+esc(c.c)+'</h4><div class="who">'+esc(c.p)+'</div>'
-   +(pr.length?'<div class="grp">Funciones principales</div>'+pr.map(fnHtml).join(''):'')+(se.length?'<div class="grp">Funciones secundarias</div>'+se.map(fnHtml).join(''):'');
+const li=x=>'<li><span class="ic" title="'+IT[x[3]]+'">'+IC[x[3]]+'</span><span class="nm">'+esc(x[0])+'</span><span class="tg '+(x[1]==='principal'?'pr':'se')+'">'+(x[1]==='principal'?'Principal':'Secundaria')+'</span><span class="sop'+(x[2]&&x[2]!=='En borrador'?' ok':'')+'">'+(!x[2]?'Sin SOP':x[2]==='En borrador'?'SOP en borrador':'SOP: '+esc(x[2]))+'</span></li>';
+const open=i=>{const [d,c]=idx[i];const fs=c.f.slice().sort((a,b)=>(a[1]==='principal'?0:1)-(b[1]==='principal'?0:1));
+  $('drawerBody').innerHTML='<div class="dep">'+esc(d)+'</div><h4>'+esc(c.c)+'</h4><div class="who">'+esc(c.p)+'</div><ul class="fl">'+fs.map(li).join('')+'</ul>'
+   +'<div class="keys">'+LEG+'</div>';
   $('drawer').classList.add('on');$('scrim').classList.add('on');$('drawer').setAttribute('aria-hidden','false');$('close').focus()};
 const shut=()=>{$('drawer').classList.remove('on');$('scrim').classList.remove('on');$('drawer').setAttribute('aria-hidden','true')};
-$('board').addEventListener('click',e=>{const b=e.target.closest('.cargo');if(b)open(+b.dataset.i)});
+$('tree').addEventListener('click',e=>{const b=e.target.closest('.node');if(b)open(+b.dataset.i)});
 $('close').addEventListener('click',shut);$('scrim').addEventListener('click',shut);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
 
