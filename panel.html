@@ -169,7 +169,7 @@ footer .wrap{color:var(--ink3);font-size:12.5px;padding-bottom:40px}
     <button data-v="principal" aria-pressed="true">Resumen</button>
     <button data-v="organigrama" aria-pressed="false">Organigrama</button>
     <button data-v="funciones" aria-pressed="false">Funciones</button>
-    <button data-v="metas" aria-pressed="false">Metas</button>
+    <button data-v="metas" aria-pressed="false">Objetivos y tareas</button>
     <button data-v="social" aria-pressed="false">Social media</button>
     <button data-v="docs" aria-pressed="false">Documentos</button>
   </nav>
@@ -217,9 +217,9 @@ footer .wrap{color:var(--ink3);font-size:12.5px;padding-bottom:40px}
   </section>
 
   <section class="view" id="metas" hidden>
-    <h2>Metas por departamento.</h2>
-    <p class="lede">Una meta del trimestre, una del mes y la estrategia principal de cada departamento.</p>
-    <div class="goals" id="goals"></div>
+    <h2>Objetivos y tareas por departamento.</h2>
+    <p class="lede" id="metaLede"></p>
+    <div class="fboard" id="tboard"></div>
   </section>
 
   <section class="view" id="social" hidden>
@@ -309,9 +309,18 @@ const SEED={
   ['adm','Selección y entrenamiento de personal nuevo','principal','','parcial','equipo'],
   ['caj','Evaluar proveedores cada trimestre','secundaria','','parcial','proveedores']
  ].map(f=>({id:uid(),cargo:f[0],n:f[1],tipo:f[2],sop:f[3]||(f[6]?'borrador':''),sopTxt:f[6]||'',aut:f[4],ag:f[5]})),
- objetivos:'Ventas por encima de 100 millones al mes - Todo el equipo\nMás de 10.000 seguidores en Instagram - Contenido y redes'
+ objetivos:'Ventas por encima de 100 millones al mes - Todo el equipo',
+ tareas:[
+  {d:'Comercial',t:'Unos 25 contactos al día con las reglas de diciembre',p:'Helen',f:'2026-12-20',e:'curso'},
+  {d:'Comercial',t:'Reportar contactados, agendados, asistieron y $ en la reunión',p:'Helen',f:'2026-12-16',e:'curso'},
+  {d:'Clínica',t:'Abrir espacios de agenda en diciembre',p:'Dr. Daniel Rivera',f:'2026-11-27',e:'pend'},
+  {d:'Administración',t:'Revisar la matriz de financiación para pacientes y decidir',p:'Helen',f:'',e:'pend'},
+  {d:'Administración',t:'Cierre de diciembre con diferencia 0',p:'Helen',f:'2027-01-03',e:'pend'},
+  {d:'Dirección',t:'Construir el análisis de rentabilidad por procedimiento',p:'Sebastián García',f:'',e:'pend'},
+  {d:'Dirección',t:'Asignar el cargo de Administrador del negocio',p:'Socios',f:'',e:'pend'}
+ ].map(x=>Object.assign({id:uid()},x))
 };
-const KEY='panel-empresa-v4';
+const KEY='panel-empresa-v5';
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 if(!S||!S.cargos)S=JSON.parse(JSON.stringify(SEED));
@@ -443,8 +452,8 @@ $('toGen').addEventListener('click',()=>$('gen').scrollIntoView({behavior:'smoot
 $('copyJson').addEventListener('click',()=>{const t=JSON.stringify(S,null,1);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Datos copiados'),()=>toast('No se pudo copiar'))});
 let armed={};
 const confirmTwice=(k,msg,fn)=>{if(armed[k]){armed[k]=0;fn()}else{armed[k]=1;toast(msg);setTimeout(()=>armed[k]=0,3000)}};
-$('reset').addEventListener('click',()=>confirmTwice('r','Toca otra vez para volver a los datos originales',()=>{S=JSON.parse(JSON.stringify(SEED));save();renderBoard();renderGen();renderObj();toast('Datos restaurados')}));
-$('blank').addEventListener('click',()=>confirmTwice('b','Toca otra vez para empezar una empresa en blanco',()=>{S={empresa:'Nueva empresa',socios:'Por definir',asesor:{c:'Consultor',p:'Por definir'},deps:['Dirección','Comercial','Operación','Administración'],cargos:[{id:uid(),c:'Gerente general',p:'Por definir',d:'Dirección'},{id:uid(),c:'Comercial',p:'Vacante',d:'Comercial'},{id:uid(),c:'Operación',p:'Vacante',d:'Operación'},{id:uid(),c:'Administración y caja',p:'Vacante',d:'Administración'}],funciones:[],objetivos:''};save();$('empresa').textContent=S.empresa;renderBoard();renderGen();renderObj();toast('Empresa en blanco: usa el generador')}));
+$('reset').addEventListener('click',()=>confirmTwice('r','Toca otra vez para volver a los datos originales',()=>{S=JSON.parse(JSON.stringify(SEED));save();renderBoard();renderGen();renderObj();renderTareas();toast('Datos restaurados')}));
+$('blank').addEventListener('click',()=>confirmTwice('b','Toca otra vez para empezar una empresa en blanco',()=>{S={empresa:'Nueva empresa',socios:'Por definir',asesor:{c:'Consultor',p:'Por definir'},deps:['Dirección','Comercial','Operación','Administración'],cargos:[{id:uid(),c:'Gerente general',p:'Por definir',d:'Dirección'},{id:uid(),c:'Comercial',p:'Vacante',d:'Comercial'},{id:uid(),c:'Operación',p:'Vacante',d:'Operación'},{id:uid(),c:'Administración y caja',p:'Vacante',d:'Administración'}],funciones:[],objetivos:'',tareas:[]};save();$('empresa').textContent=S.empresa;renderBoard();renderGen();renderObj();renderTareas();toast('Empresa en blanco: usa el generador')}));
 
 /* ---------- Generador E-Myth ---------- */
 const LIB={
@@ -466,18 +475,35 @@ $('sugs').addEventListener('click',e=>{const b=e.target.closest('button[data-i]'
 renderBoard();renderGen();
 
 /* ---------- Metas, social, documentos ---------- */
-const pd='<span class="pc">Por definir</span>';
-const G=[
- ['Negocio','Ventas por encima de 100M al mes','Caja rápida con pacientes que ya conocen la clínica','Que funcione sin depender de los dueños'],
- ['Comercial',pd,'Unos 25 contactos al día con las 7 reglas de diciembre','Responder y agendar cada lead el mismo día'],
- ['Marketing','Más de 10.000 seguidores en Instagram',pd,'Medir costo por cita por canal'],
- ['Clínica',pd,'Abrir espacios de agenda en diciembre','Un estándar de servicio igual para todos'],
- ['Administración','Rentabilidad por procedimiento','Cierre de mes antes del día 3 con diferencia 0','Reserva de 10M antes de repartir utilidades'],
- ['Dirección','Funciones principales con SOP aprobado','Estrategia del mes escrita antes del día 5','Máximo 3 prioridades al mes con responsable']
-];
-$('goals').innerHTML=G.map(g=>'<div class="goal"><h3>'+g[0]+'</h3><dl><dt>Trimestre</dt><dd>'+g[1]+'</dd><dt>Mes</dt><dd>'+g[2]+'</dd><dt>Estrategia</dt><dd>'+g[3]+'</dd></dl></div>').join('');
+const EST={pend:'Pendiente',curso:'En curso',hecho:'Hecho'}, ESTC={pend:'var(--line)',curso:'var(--warn)',hecho:'var(--good)'};
+const hoy=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
+const fmtF=f=>{if(!f)return 'Sin fecha';const [y,m,d]=f.split('-');return +d+' '+['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][+m-1]+(y!==hoy.slice(0,4)?' '+y:'')};
+function renderTareas(){
+ if(!S.tareas)S.tareas=[];
+ const T=S.tareas, venc=T.filter(t=>t.f&&t.f<hoy&&t.e!=='hecho').length;
+ $('metaLede').innerHTML='Objetivo del negocio: <b style="color:var(--ink)">'+esc((S.objetivos.split('\n')[0]||'').split(/\s+-\s+/)[0])+'</b>. '+T.filter(t=>t.e!=='hecho').length+' tareas abiertas'+(venc?' · <span style="color:var(--bad)">'+venc+' vencidas</span>':'')+'. Toca una tarea para editarla.';
+ $('tboard').innerHTML=S.deps.map(d=>{const ts=T.filter(t=>t.d===d).sort((a,b)=>(a.e==='hecho')-(b.e==='hecho')||(a.f||'9')<(b.f||'9')?-1:1);
+  return '<div class="fcol" data-d="'+esc(d)+'"><h3>'+esc(d)+'<span class="cnt">'+ts.filter(t=>t.e!=='hecho').length+'</span></h3><div class="who">&nbsp;</div>'
+   +ts.map(t=>{const late=t.f&&t.f<hoy&&t.e!=='hecho';return '<div class="fcard" data-t="'+t.id+'" style="'+(t.e==='hecho'?'opacity:.55':'')+'"><div class="n"'+(t.e==='hecho'?' style="text-decoration:line-through"':'')+'>'+esc(t.t)+'</div><div class="mt"><span>'+esc(t.p||'Sin responsable')+'</span><span style="'+(late?'color:var(--bad);font-weight:600':'')+'">'+fmtF(t.f)+'</span><span><i class="dot" style="background:'+ESTC[t.e]+'"></i>'+EST[t.e]+'</span></div></div>'}).join('')
+   +'<button class="btn ghost addT" type="button" data-d="'+esc(d)+'" style="width:100%">+ Tarea</button></div>'}).join('');
+}
+function editT(id,dep){
+ const t=id?S.tareas.find(x=>x.id===id):{id:uid(),d:dep,t:'',p:'',f:'',e:'pend',nuevo:true};
+ const people=[...new Set([...allCargos().map(c=>c.p),...S.tareas.map(x=>x.p)].join(' · ').split(' · ').map(s=>s.replace(/\s*\(.*?\)/,'').trim()).filter(x=>x&&!/^(Vacante|Por asignar|Por definir)$/.test(x)))];
+ const opt=(v,tx,c)=>'<option value="'+esc(v)+'"'+(v===c?' selected':'')+'>'+esc(tx)+'</option>';
+ openD('<div class="dep">'+esc(t.d)+'</div><h4>'+(t.nuevo?'Nueva tarea':'Editar tarea')+'</h4><form class="form" id="tf"><label>Objetivo o tarea<input name="t" required value="'+esc(t.t)+'" placeholder="Ej. Lanzar la campaña de enero"></label>'
+  +'<label>Responsable<input name="p" list="ppl" value="'+esc(t.p)+'" placeholder="Nombre de la persona"><datalist id="ppl">'+people.map(x=>'<option value="'+esc(x)+'">').join('')+'</datalist></label>'
+  +'<div class="two"><label>Fecha límite<input type="date" name="f" value="'+esc(t.f)+'"></label><label>Estado<select name="e">'+Object.entries(EST).map(([k,v])=>opt(k,v,t.e)).join('')+'</select></label></div>'
+  +'<label>Departamento<select name="d">'+S.deps.map(x=>opt(x,x,t.d)).join('')+'</select></label>'
+  +'<div class="act"><span>'+(t.nuevo?'':'<button class="btn ghost" type="button" id="delT">Eliminar</button>')+'</span><button class="btn dark" type="submit">Guardar</button></div></form>');
+ if($('delT'))$('delT').addEventListener('click',()=>{S.tareas=S.tareas.filter(x=>x.id!==t.id);save();renderTareas();shut();toast('Tarea eliminada')});
+ $('tf').addEventListener('submit',e=>{e.preventDefault();const f=e.target;['t','p','f','e','d'].forEach(k=>t[k]=f[k].value.trim());if(!t.t)return;if(t.nuevo){delete t.nuevo;S.tareas.push(t)}save();renderTareas();shut();toast('Tarea guardada')});
+ setTimeout(()=>$('tf').t.focus(),250);
+}
+$('tboard').addEventListener('click',e=>{const a=e.target.closest('.addT');if(a){editT(null,a.dataset.d);return}const c=e.target.closest('.fcard');if(c)editT(c.dataset.t)});
+renderTareas();
 const row=(a,b,c)=>'<div class="row"><div class="a">'+a+'</div><div class="b">'+b+'</div><div class="c">'+c+'</div></div>';
-$('socialRows').innerHTML=[['Instagram','Meta: más de 10.000 seguidores · visualizaciones y alcance del mes'],['Facebook','Seguidores y visualizaciones del mes'],['TikTok','Seguidores y visualizaciones del mes'],['Posts destacados','Los 3 con más visualizaciones del mes']].map(x=>row(x[0],x[1],'Por conectar')).join('');
+$('socialRows').innerHTML=[['Instagram','Seguidores, visualizaciones y alcance del mes'],['Facebook','Seguidores y visualizaciones del mes'],['TikTok','Seguidores y visualizaciones del mes'],['Posts destacados','Los 3 con más visualizaciones del mes']].map(x=>row(x[0],x[1],'Por conectar')).join('');
 const L=(t,h)=>'<a href="'+h+'" target="_blank" rel="noopener">'+t+' ↗</a>';
 $('docRows').innerHTML=[
  [L('Cash ledger','https://docs.google.com/spreadsheets/d/1-97oPwrTmnGHeCxT3Q7LCVkGPDuGaLTUntopCGlLfOw/edit'),'Banco, efectivo, cierre y resumen','Finanzas'],
