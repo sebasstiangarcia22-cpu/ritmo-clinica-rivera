@@ -109,14 +109,65 @@ footer .wrap{color:var(--ink3);font-size:12.5px;padding-bottom:40px}
 .ic{width:22px;text-align:center;font-size:14px;flex:none}
 .sop{font-size:12.5px;white-space:nowrap;color:var(--ink3)}.sop.ok{color:var(--good)}
 .keys{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2);margin-top:26px}
+
+/* Funciones */
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:32px;align-items:center}
+.btn{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:38px}
+.btn:hover{border-color:var(--ink3)}
+.btn.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--ink2)}
+.fboard{display:flex;gap:14px;overflow-x:auto;margin-top:22px;padding-bottom:16px;align-items:flex-start}
+.fcol{flex:0 0 250px;background:var(--soft);border-radius:14px;padding:12px;min-height:120px;transition:background .15s,outline-color .15s;outline:2px dashed transparent;outline-offset:-2px}
+.fcol.pend{background:transparent;outline-color:var(--line)}
+.fcol.over{outline-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--soft))}
+.fcol h3{font-size:13.5px;font-weight:600;margin:2px 4px 2px}
+.fcol .who{font-size:12.5px;color:var(--ink2);margin:0 4px 10px}
+.fcol .cnt{float:right;color:var(--ink3);font-weight:500}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:grab;user-select:none}
+.fcard:hover{border-color:var(--ink3)}
+.fcard.drag{opacity:.4}
+.fcard .n{font-size:13.5px;font-weight:500;line-height:1.35}
+.fcard .mt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:11.5px;color:var(--ink3)}
+.ag{font-size:11px;padding:1px 7px;border-radius:4px;background:var(--soft);color:var(--ink2)}
+.empty{font-size:12.5px;color:var(--ink3);padding:10px 4px}
+.gen{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.gen h3{margin:0;font-size:16px}
+.gen p{margin:4px 0 16px;color:var(--ink2);font-size:14px;max-width:70ch}
+.agents{display:flex;gap:6px;flex-wrap:wrap}
+.agents button{font:inherit;font-size:13px;border:1px solid var(--line);background:transparent;color:var(--ink2);padding:7px 13px;border-radius:999px;cursor:pointer}
+.agents button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sugs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px;margin-top:16px}
+.sug{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13.5px}
+.sug button{font:inherit;border:0;background:var(--soft);color:var(--ink);width:30px;height:30px;border-radius:50%;cursor:pointer;flex:none;font-size:16px}
+.sug.done{color:var(--ink3)}.sug.done button{background:transparent;color:var(--good)}
+.form{display:flex;flex-direction:column;gap:14px;margin-top:22px}
+.form label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--ink2)}
+.form input,.form select,.form textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+.form textarea{min-height:190px;font-size:13.5px;line-height:1.5}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form .act{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}
+.objs{margin-top:44px}
+.objs h3{font-size:13px;font-weight:500;color:var(--ink2);margin:0 0 12px}
+.obj{display:flex;gap:16px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line);font-size:17px}
+.obj span{font-size:13px;color:var(--ink3);width:20px;flex:none}
+.obj em{font-style:normal;color:var(--ink3);font-size:13px;margin-left:auto;white-space:nowrap}
+.objedit{margin-top:14px}
+.objedit textarea{width:100%;min-height:110px;font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:13.5px;opacity:0;transition:.2s;z-index:20;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.node.adv{border-style:dashed}
+.toprow{display:flex;gap:28px;align-items:center;justify-content:center;position:relative}
+.toprow .adv-wrap{position:relative}
+.toprow .adv-wrap:before{content:"";position:absolute;left:-28px;top:50%;width:28px;border-top:1px dashed var(--line)}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <div class="brand">Clínica Dr. Daniel Rivera<span id="stamp"></span></div>
+  <div class="brand"><span id="empresa" style="margin:0;color:var(--ink);font-weight:600;font-size:15px"></span><span id="stamp"></span></div>
   <nav id="tabs">
     <button data-v="principal" aria-pressed="true">Resumen</button>
     <button data-v="organigrama" aria-pressed="false">Organigrama</button>
+    <button data-v="funciones" aria-pressed="false">Funciones</button>
     <button data-v="metas" aria-pressed="false">Metas</button>
     <button data-v="social" aria-pressed="false">Social media</button>
     <button data-v="docs" aria-pressed="false">Documentos</button>
@@ -125,33 +176,54 @@ footer .wrap{color:var(--ink3);font-size:12.5px;padding-bottom:40px}
 
 <main><div class="wrap">
   <section class="view" id="principal">
-    <h2 id="headline"></h2>
-    <p class="lede" id="lede"></p>
+    <h2 id="mesTitle"></h2>
+    <p class="lede">Los números clave del negocio y los objetivos más importantes del mes.</p>
     <div class="kpis" id="kpis"></div>
-    <div class="todo"><b>Qué hacer esta semana</b><ol>
-      <li>Llamar el mismo día a cada lead nuevo y ofrecer 2 horarios concretos.</li>
-      <li>Hacer seguimiento a todos los presupuestos sin aceptar con el precio 2026 congelado.</li>
-      <li>Medir asistencia a la valoración para saber dónde se pierde el paciente.</li>
-    </ol></div>
+    <div class="objs">
+      <h3>Objetivos del mes</h3>
+      <div id="objList"></div>
+      <details class="objedit"><summary>Editar objetivos</summary><textarea id="objText" aria-label="Objetivos del mes, uno por línea, con responsable después de un guion"></textarea><button class="btn dark" id="objSave" type="button" style="margin-top:8px">Guardar objetivos</button></details>
+    </div>
     <details><summary>Ver ventas mes a mes</summary><div class="months" id="months"></div></details>
   </section>
 
   <section class="view" id="organigrama" hidden>
-    <h2>Quién hace qué en la clínica.</h2>
+    <h2>Organigrama.</h2>
     <p class="lede" id="orgLede"></p>
     <div class="tree"><div class="tree-in" id="tree"></div></div>
     <div class="keys" id="orgKeys"></div>
   </section>
 
+  <section class="view" id="funciones" hidden>
+    <h2>Funciones por cargo.</h2>
+    <p class="lede">Cada cargo tiene sus funciones y cada función se vuelve un sistema con su SOP, para que el negocio funcione igual sin depender de una persona. Arrastra una función de un cargo a otro, o desde "Por asignar". Toca una función para editarla o generar su SOP.</p>
+    <div class="toolbar">
+      <button class="btn dark" id="addFn" type="button">+ Función</button>
+      <button class="btn" id="addCargo" type="button">+ Cargo</button>
+      <button class="btn" id="toGen" type="button">Generador de funciones</button>
+      <span style="flex:1"></span>
+      <button class="btn ghost" id="copyJson" type="button">Copiar datos</button>
+      <button class="btn ghost" id="blank" type="button">Empezar otra empresa</button>
+      <button class="btn ghost" id="reset" type="button">Restaurar</button>
+    </div>
+    <div class="fboard" id="fboard"></div>
+    <div class="gen" id="gen">
+      <h3>Generador de funciones y sistemas</h3>
+      <p>Un negocio vive de cuatro relaciones. Elige una y agrega las funciones que le faltan a este negocio: quedan en "Por asignar" para ponerlas en un cargo y escribir su SOP.</p>
+      <div class="agents" id="agents"></div>
+      <div class="sugs" id="sugs"></div>
+    </div>
+  </section>
+
   <section class="view" id="metas" hidden>
     <h2>Metas por departamento.</h2>
-    <p class="lede">Una meta del trimestre, una del mes y la estrategia principal. Lo que dice "por definir" se decide en la estrategia mensual con socios.</p>
+    <p class="lede">Una meta del trimestre, una del mes y la estrategia principal de cada departamento.</p>
     <div class="goals" id="goals"></div>
   </section>
 
   <section class="view" id="social" hidden>
     <h2>Social media.</h2>
-    <p class="lede">Se alimenta con los datos de las cuentas de la clínica. Responsable: Valeria.</p>
+    <p class="lede">Se alimenta con los datos de las cuentas del negocio.</p>
     <div class="rows" id="socialRows"></div>
   </section>
 
@@ -161,105 +233,228 @@ footer .wrap{color:var(--ink3);font-size:12.5px;padding-bottom:40px}
     <div class="rows" id="docRows"></div>
   </section>
 </div></main>
-<footer><div class="wrap">Cappa · Ventas, leads y agendas de la hoja Overview 2026, actualizadas de lunes a sábado.</div></footer>
+<footer><div class="wrap">Cappa · Ventas, leads y agendas de la hoja Overview 2026, actualizadas de lunes a sábado. Los cambios de funciones y objetivos se guardan en este navegador.</div></footer>
 
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-modal="true"><button class="x" id="close" aria-label="Cerrar">×</button><div id="drawerBody"></div></aside>
+<div class="toast" id="toast" role="status"></div>
 
 <script src="data.js"></script>
 <script>
 {
-const R=window.RIVERA, META=100000000;
 const $=id=>document.getElementById(id);
-const meses=Object.keys(R.ventas), cur=meses[meses.length-1], prev=meses[meses.length-2];
-const per=R.periodos[cur], dia=per.corte, dias=per.dias;
-const last=a=>{if(!a)return null;for(let i=a.length-1;i>=0;i--)if(a[i]!=null)return a[i];return null};
-const at=(a,d)=>{if(!a)return null;for(let i=Math.min(d,a.length)-1;i>=0;i--)if(a[i]!=null)return a[i];return null};
-const M=n=>n==null?'—':(n>=1e6?(n/1e6).toLocaleString('es-CO',{maximumFractionDigits:1})+'M':'$'+Math.round(n).toLocaleString('es-CO'));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=t=>{$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>$('toast').classList.remove('on'),1800)};
+const uid=()=>Math.random().toString(36).slice(2,9);
+
+/* ---------- Modelo del negocio ---------- */
+const AGENTES={clientes:'Clientes',equipo:'Equipo',proveedores:'Proveedores',financiero:'Financiero'};
+const AUTN={si:'Automatizable',parcial:'En parte',no:'Manual'};
+const AUTC={si:'var(--good)',parcial:'var(--warn)',no:'var(--line)'};
+const SEED={
+ empresa:'Clínica Dr. Daniel Rivera',
+ socios:'Juan Alvira · Dr. Daniel Rivera',
+ asesor:{c:'Asesor estratégico',p:'Sebastián García'},
+ deps:['Dirección','Comercial','Marketing','Clínica','Administración'],
+ cargos:[
+  {id:'adm',c:'Administrador del negocio',p:'Sebastián García (temporal)',d:'Dirección'},
+  {id:'lid',c:'Líder comercial',p:'Helen',d:'Comercial'},
+  {id:'rec',c:'Recepción y agendamiento',p:'Helen',d:'Comercial'},
+  {id:'ref',c:'Red de referidos',p:'Vacante',d:'Comercial'},
+  {id:'goo',c:'Pauta Google',p:'Felipe Angarita',d:'Marketing'},
+  {id:'met',c:'Pauta Meta',p:'Cristian',d:'Marketing'},
+  {id:'con',c:'Contenido y redes',p:'Valeria',d:'Marketing'},
+  {id:'dir',c:'Director médico',p:'Dr. Daniel Rivera',d:'Clínica'},
+  {id:'aux',c:'Auxiliar',p:'Tatiana',d:'Clínica'},
+  {id:'caj',c:'Administración y caja',p:'Helen',d:'Administración'}
+ ],
+ funciones:[
+  ['asesor','Crear y documentar sistemas (SOP)','principal','borrador','parcial','equipo'],
+  ['asesor','Estrategia mensual con socios','principal','borrador','parcial','financiero'],
+  ['adm','Reunión semanal de marketing y ventas','principal','borrador','parcial','equipo'],
+  ['adm','Revisar procesos y corregir fallas','principal','borrador','parcial','equipo'],
+  ['adm','Cierre de mes y reparto de utilidades','principal','borrador','parcial','financiero'],
+  ['lid','Seguimiento a leads y presupuestos','principal','','si','clientes'],
+  ['lid','Cierre de tratamientos','principal','','no','clientes'],
+  ['lid','Campañas a pacientes antiguos','principal','','si','clientes'],
+  ['lid','Reporte semanal de contactados y agendados','secundaria','','si','equipo'],
+  ['lid','Matriz de financiación para pacientes','secundaria','','no','financiero'],
+  ['rec','Responder WhatsApp y llamadas','principal','','si','clientes'],
+  ['rec','Agendar valoraciones con 2 horarios','principal','','si','clientes'],
+  ['rec','Confirmar citas el día anterior','principal','','si','clientes'],
+  ['rec','Recibir al paciente','secundaria','','no','clientes'],
+  ['ref','Programa de referidos','principal','','parcial','clientes'],
+  ['goo','Campañas de Google','principal','','parcial','clientes'],
+  ['goo','Reporte mensual de resultados','secundaria','','si','financiero'],
+  ['met','Campañas de Meta','principal','','parcial','clientes'],
+  ['met','Embudos de pacientes internacionales','principal','','parcial','clientes'],
+  ['con','Publicaciones y reels','principal','','parcial','clientes'],
+  ['con','Calendario de contenido','principal','','si','clientes'],
+  ['con','Testimonios y casos antes y después','secundaria','','no','clientes'],
+  ['dir','Valoración y diagnóstico','principal','','no','clientes'],
+  ['dir','Procedimientos','principal','','no','clientes'],
+  ['dir','Plan de tratamiento y presupuesto','principal','','parcial','clientes'],
+  ['dir','Definir protocolos clínicos','secundaria','','no','equipo'],
+  ['aux','Asistir en procedimientos','principal','','no','clientes'],
+  ['aux','Esterilización y preparación','principal','','no','clientes'],
+  ['aux','Control de materiales e inventario','secundaria','','si','proveedores'],
+  ['caj','Cuadre de caja diario','principal','FIN-001','parcial','financiero'],
+  ['caj','Registro en el libro de caja','principal','','parcial','financiero'],
+  ['caj','Preparar el cierre de mes','principal','borrador','parcial','financiero'],
+  ['caj','Pagos a proveedores y laboratorio','secundaria','','parcial','proveedores'],
+  ['','Selección y entrenamiento de personal nuevo','principal','','parcial','equipo'],
+  ['','Evaluar proveedores cada trimestre','secundaria','','parcial','proveedores']
+ ].map(f=>({id:uid(),cargo:f[0],n:f[1],tipo:f[2],sop:f[3],sopTxt:'',aut:f[4],ag:f[5]})),
+ objetivos:'Llegar a la meta de ventas del mes - Líder comercial\nResponder y agendar cada lead el mismo día - Recepción\nCierre de caja del mes en 0 antes del día 3 - Administración y caja'
+};
+const KEY='panel-empresa-v1';
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!S.cargos)S=JSON.parse(JSON.stringify(SEED));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+$('empresa').textContent=S.empresa;
+
+/* ---------- Resumen ---------- */
+const R=window.RIVERA;
 const N=n=>n==null?'—':Math.round(n).toLocaleString('es-CO');
 const P=n=>n==null||!isFinite(n)?'—':Math.round(n)+'%';
-$('stamp').textContent='· datos al '+dia+' de '+cur.toLowerCase();
+const M=n=>n==null?'—':(n>=1e6?(n/1e6).toLocaleString('es-CO',{maximumFractionDigits:1})+'M':'$'+Math.round(n).toLocaleString('es-CO'));
+if(R&&R.ventas){
+ const META=100000000;
+ const meses=Object.keys(R.ventas), cur=meses[meses.length-1], prev=meses[meses.length-2];
+ const per=R.periodos[cur], dia=per.corte, dias=per.dias;
+ const last=a=>{if(!a)return null;for(let i=a.length-1;i>=0;i--)if(a[i]!=null)return a[i];return null};
+ const at=(a,d)=>{if(!a)return null;for(let i=Math.min(d,a.length)-1;i>=0;i--)if(a[i]!=null)return a[i];return null};
+ const vCur=at(R.ventas[cur],dia), vPrev=at(R.ventas[prev],dia);
+ const lCur=at(R.leads[cur],dia), aCur=at(R.agend[cur],dia);
+ const tot=m=>m===cur?vCur:last(R.ventas[m]);
+ const anio=meses.reduce((s,m)=>s+(tot(m)||0),0);
+ const vs=vPrev?(vCur/vPrev-1)*100:null;
+ $('stamp').textContent=' · datos al '+dia+' de '+cur.toLowerCase();
+ $('mesTitle').textContent=cur+' '+per.anio+'.';
+ const k=(t,v,r)=>'<div class="kpi"><div class="k">'+t+'</div><div class="v">'+v+'</div><div class="r">'+r+'</div></div>';
+ $('kpis').innerHTML=[
+  k('Ventas del mes',M(vCur),(vs!=null?(vs>=0?'+':'')+Math.round(vs)+'% contra '+prev.toLowerCase()+' al día '+dia:'')),
+  k('Cumplimiento de meta',P(vCur/META*100),'Meta de '+M(META)+' · proyección '+M(vCur/dia*dias)),
+  k('Acumulado del año',M(anio),'Desde '+meses[0].toLowerCase()),
+  k('Leads → citas',N(lCur)+' → '+N(aCur),'Conversión del mes: '+P(lCur?aCur/lCur*100:null))
+ ].join('');
+ const mx=Math.max(...meses.map(m=>tot(m)||0),META);
+ $('months').innerHTML=meses.map(m=>'<div class="mo"><em>'+M(tot(m))+'</em><div class="b" style="height:'+((tot(m)||0)/mx*100)+'%"><i style="height:100%;'+(m===cur?'opacity:.45':'')+'"></i></div><small>'+m.slice(0,3)+'</small></div>').join('');
+}
+const renderObj=()=>{
+ const L=S.objetivos.split('\n').map(x=>x.trim()).filter(Boolean);
+ $('objList').innerHTML=L.length?L.map((x,i)=>{const [t,w]=x.split(/\s+-\s+/);return '<div class="obj"><span>'+(i+1)+'</span><div>'+esc(t)+'</div>'+(w?'<em>'+esc(w)+'</em>':'')+'</div>'}).join(''):'<div class="obj pc">Sin objetivos todavía.</div>';
+ $('objText').value=S.objetivos;
+};
+renderObj();
+$('objSave').addEventListener('click',()=>{S.objetivos=$('objText').value;save();renderObj();toast('Objetivos guardados')});
 
-/* Resumen */
-const vCur=at(R.ventas[cur],dia), vPrev=at(R.ventas[prev],dia);
-const lCur=at(R.leads[cur],dia), aCur=at(R.agend[cur],dia), lPrev=at(R.leads[prev],dia), aPrev=at(R.agend[prev],dia);
-const tot=m=>m===cur?vCur:last(R.ventas[m]);
-const anio=meses.reduce((s,m)=>s+(tot(m)||0),0);
-const cerr=meses.filter(m=>m!==cur), prom=cerr.reduce((s,m)=>s+tot(m),0)/cerr.length;
-const proy=vCur/dia*dias, conv=lCur?aCur/lCur*100:null, convPrev=lPrev?aPrev/lPrev*100:null;
-const vs=vPrev?(vCur/vPrev-1)*100:null;
-$('headline').textContent='Llegan más leads, pero agendan menos.';
-$('lede').textContent=cur+' va '+(vs>=0?'por encima':'por debajo')+' de '+prev.toLowerCase()+' en ventas, y los leads casi se duplicaron. El problema está entre el lead y la cita: ahí es donde hay que trabajar.';
-const k=(t,v,r,cls)=>'<div class="kpi '+(cls||'')+'"><div class="k">'+t+'</div><div class="v">'+v+'</div><div class="r">'+r+'</div></div>';
-$('kpis').innerHTML=[
- k('Ventas de '+cur.toLowerCase(),M(vCur),(vs>=0?'+':'')+Math.round(vs)+'% contra '+prev.toLowerCase()+' al día '+dia+'.'),
- k('Meta del mes',P(vCur/META*100),'De 100M. Al ritmo actual cerraría en '+M(proy)+'.'),
- k('Acumulado del año',M(anio),'Desde '+meses[0].toLowerCase()+'. Promedio de '+M(prom)+' por mes.'),
- k('Lead → cita',P(conv),N(aCur)+' citas de '+N(lCur)+' leads. En '+prev.toLowerCase()+' era '+P(convPrev)+'.','alert')
-].join('');
-const mx=Math.max(...meses.map(m=>tot(m)||0),META);
-$('months').innerHTML=meses.map(m=>'<div class="mo"><em>'+M(tot(m))+'</em><div class="b" style="height:'+((tot(m)||0)/mx*100)+'%"><i style="height:100%;'+(m===cur?'opacity:.45':'')+'"></i></div><small>'+m.slice(0,3)+'</small></div>').join('');
-/* ---------- Organigrama ---------- */
-// [nombre, tipo, sop, automatizable: si | parcial | no]
-const D=[
- {d:'Dirección',cargos:[
-  {c:'Socios',p:'Sebastián García · Juan Alvira',f:[['Definir rumbo y meta de la clínica','principal','',"no"],['Aprobar inversiones','principal','',"no"],['Reparto de utilidades','secundaria','',"parcial"]]},
-  {c:'Asesor estratégico',p:'Sebastián García',f:[['Crear y documentar sistemas (SOP)','principal','En borrador',"parcial"],['Estrategia mensual con socios','principal','En borrador',"parcial"]]},
-  {c:'Administrador de la clínica',p:'Sebastián García (temporal)',f:[['Reunión de marketing y ventas (miércoles)','principal','En borrador',"parcial"],['Revisar procesos y corregir fallas','principal','En borrador',"parcial"],['Cierre de mes y reparto de utilidades','principal','En borrador',"parcial"]]}
- ]},
- {d:'Comercial',cargos:[
-  {c:'Líder comercial',p:'Helen',f:[['Seguimiento a leads y presupuestos','principal','',"si"],['Cierre de tratamientos','principal','',"no"],['Campañas a pacientes antiguos','principal','Reglas de diciembre',"si"],['Reporte semanal de contactados y agendados','secundaria','',"si"],['Matriz de financiación para pacientes','secundaria','',"no"]]},
-  {c:'Recepción y agendamiento',p:'Helen',f:[['Responder WhatsApp y llamadas','principal','',"si"],['Agendar valoraciones con 2 horarios','principal','',"si"],['Confirmar citas el día anterior','principal','',"si"],['Recibir al paciente','secundaria','',"no"]]},
-  {c:'Red de referidos',p:'Vacante',f:[['Programa de referidos','principal','',"parcial"]]}
- ]},
- {d:'Marketing',cargos:[
-  {c:'Pauta Google',p:'Felipe Angarita',f:[['Campañas de Google nacional','principal','',"parcial"],['Reporte mensual de resultados','secundaria','',"si"]]},
-  {c:'Pauta Meta',p:'Cristian',f:[['Campañas de Meta nacional y Estados Unidos','principal','',"parcial"],['Embudos de pacientes internacionales','principal','',"parcial"]]},
-  {c:'Contenido y redes',p:'Valeria',f:[['Publicaciones y reels','principal','',"parcial"],['Calendario de contenido','principal','',"si"],['Testimonios y casos antes y después','secundaria','',"no"]]}
- ]},
- {d:'Clínica',cargos:[
-  {c:'Director médico',p:'Dr. Daniel Rivera',f:[['Valoración y diagnóstico','principal','',"no"],['Procedimientos: implantes y diseño de sonrisa','principal','',"no"],['Plan de tratamiento y presupuesto','principal','',"parcial"],['Definir protocolos clínicos','secundaria','',"no"]]},
-  {c:'Auxiliar',p:'Tatiana',f:[['Asistir al doctor','principal','',"no"],['Esterilización y preparación','principal','',"no"],['Control de materiales','secundaria','',"si"]]}
- ]},
- {d:'Administración',cargos:[
-  {c:'Administración y caja',p:'Helen',f:[['Cuadre de caja diario','principal','FIN-001',"parcial"],['Registro en el cash ledger','principal','',"parcial"],['Preparar el cierre de mes','principal','En borrador',"parcial"],['Pagos a proveedores y laboratorio','secundaria','',"parcial"]]}
- ]}
-];
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const IC={si:'<i class="dot" style="background:var(--good)"></i>',parcial:'<i class="dot" style="background:var(--warn)"></i>',no:'<i class="dot" style="background:var(--line)"></i>'}, IT={si:'Automatizable',parcial:'Automatizable en parte',no:'Manual'};
-let idx=[];
-const LEG='<span>'+IC.si+'Automatizable</span><span>'+IC.parcial+'En parte</span><span>'+IC.no+'Manual</span>';
-$('orgKeys').innerHTML='<span>Toca un cargo para ver sus funciones</span>'+LEG;
-const nd=(d,c,cls)=>{const i=idx.push([d,c])-1;return '<button class="node '+(cls||'')+'" data-i="'+i+'"><div class="t">'+esc(c.c)+'</div><div class="p">'+esc(c.p)+'</div></button>'};
-const socios=D[0].cargos[0];
-const deps=D.map((d,k)=>({d:d.d,cargos:k===0?d.cargos.slice(1):d.cargos}));
-$('tree').innerHTML=nd('Dirección',socios,'root')+'<div class="vline"></div><div class="branches">'
- +deps.map(d=>'<div class="branch"><div class="dlabel">'+esc(d.d)+'</div>'+d.cargos.map(c=>nd(d.d,c)).join('<div class="vline"></div>')+'</div>').join('')+'</div>';
-const allF=D.flatMap(d=>d.cargos.flatMap(c=>c.f));
-$('orgLede').textContent=idx.length+' cargos y '+allF.length+' funciones. Solo '+allF.filter(x=>x[2]).length+' tienen SOP o borrador, y '+allF.filter(x=>x[3]==='si').length+' se pueden automatizar ya. Helen ocupa 3 cargos: es el punto que más depende de una persona.';
-const li=x=>'<li><span class="ic" title="'+IT[x[3]]+'">'+IC[x[3]]+'</span><span class="nm">'+esc(x[0])+'</span><span class="tg '+(x[1]==='principal'?'pr':'se')+'">'+(x[1]==='principal'?'Principal':'Secundaria')+'</span><span class="sop'+(x[2]&&x[2]!=='En borrador'?' ok':'')+'">'+(!x[2]?'Sin SOP':x[2]==='En borrador'?'SOP en borrador':'SOP: '+esc(x[2]))+'</span></li>';
-const open=i=>{const [d,c]=idx[i];const fs=c.f.slice().sort((a,b)=>(a[1]==='principal'?0:1)-(b[1]==='principal'?0:1));
-  $('drawerBody').innerHTML='<div class="dep">'+esc(d)+'</div><h4>'+esc(c.c)+'</h4><div class="who">'+esc(c.p)+'</div><ul class="fl">'+fs.map(li).join('')+'</ul>'
-   +'<div class="keys">'+LEG+'</div>';
-  $('drawer').classList.add('on');$('scrim').classList.add('on');$('drawer').setAttribute('aria-hidden','false');$('close').focus()};
+/* ---------- Drawer ---------- */
+const openD=html=>{$('drawerBody').innerHTML=html;$('drawer').classList.add('on');$('scrim').classList.add('on');$('drawer').setAttribute('aria-hidden','false')};
 const shut=()=>{$('drawer').classList.remove('on');$('scrim').classList.remove('on');$('drawer').setAttribute('aria-hidden','true')};
-$('tree').addEventListener('click',e=>{const b=e.target.closest('.node');if(b)open(+b.dataset.i)});
 $('close').addEventListener('click',shut);$('scrim').addEventListener('click',shut);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+const dot=a=>'<i class="dot" style="background:'+AUTC[a]+'"></i>';
+const sopLbl=f=>!f.sop?'<span class="pc">Sin SOP</span>':f.sop==='borrador'?'SOP en borrador':'SOP '+esc(f.sop);
+const allCargos=()=>[{id:'asesor',c:S.asesor.c,p:S.asesor.p,d:'Asesoría'},...S.cargos];
+const cargoOf=id=>allCargos().find(c=>c.id===id);
 
-/* Metas */
+/* ---------- Organigrama ---------- */
+function renderOrg(){
+ const node=(c,cls)=>'<button class="node '+(cls||'')+'" data-c="'+c.id+'"><div class="t">'+esc(c.c)+'</div><div class="p">'+esc(c.p)+'</div></button>';
+ $('tree').innerHTML='<div class="toprow">'+'<button class="node root" data-c="socios" style="width:260px"><div class="t">Socios</div><div class="p">'+esc(S.socios)+'</div></button>'
+  +'<div class="adv-wrap" style="width:220px">'+node({id:'asesor',c:S.asesor.c,p:S.asesor.p},'adv')+'</div></div>'
+  +'<div class="vline"></div><div class="branches" style="grid-template-columns:repeat('+S.deps.length+',minmax(0,1fr))">'
+  +S.deps.map(d=>'<div class="branch"><div class="dlabel">'+esc(d)+'</div>'+S.cargos.filter(c=>c.d===d).map(c=>node(c)).join('<div class="vline"></div>')+'</div>').join('')+'</div>';
+ const F=S.funciones;
+ $('orgLede').textContent=(S.cargos.length+1)+' cargos y '+F.length+' funciones · '+F.filter(f=>f.sop).length+' con SOP · '+F.filter(f=>f.aut==='si').length+' automatizables · '+F.filter(f=>!f.cargo).length+' por asignar.';
+ $('orgKeys').innerHTML='<span>Toca un cargo para ver sus funciones</span><span>'+dot('si')+'Automatizable</span><span>'+dot('parcial')+'En parte</span><span>'+dot('no')+'Manual</span>';
+}
+$('tree').addEventListener('click',e=>{
+ const b=e.target.closest('.node');if(!b)return;
+ if(b.dataset.c==='socios'){openD('<div class="dep">Dirección</div><h4>Socios</h4><div class="who">'+esc(S.socios)+'</div><ul class="fl"><li><span class="nm">Definir el rumbo y la meta del negocio</span></li><li><span class="nm">Aprobar inversiones</span></li><li><span class="nm">Recibir el reparto de utilidades</span></li></ul>');return}
+ const c=cargoOf(b.dataset.c), fs=S.funciones.filter(f=>f.cargo===c.id).sort((a,b)=>(a.tipo==='principal'?0:1)-(b.tipo==='principal'?0:1));
+ openD('<div class="dep">'+esc(c.d)+'</div><h4>'+esc(c.c)+'</h4><div class="who">'+esc(c.p)+'</div><ul class="fl">'
+  +(fs.length?fs.map(f=>'<li><span class="ic">'+dot(f.aut)+'</span><span class="nm">'+esc(f.n)+'</span><span class="tg '+(f.tipo==='principal'?'pr':'se')+'">'+(f.tipo==='principal'?'Principal':'Secundaria')+'</span><span class="sop'+(f.sop&&f.sop!=='borrador'?' ok':'')+'">'+sopLbl(f)+'</span></li>').join(''):'<li class="pc">Sin funciones todavía.</li>')
+  +'</ul><div class="keys"><span>'+dot('si')+'Automatizable</span><span>'+dot('parcial')+'En parte</span><span>'+dot('no')+'Manual</span></div>');
+});
+
+/* ---------- Funciones (tablero) ---------- */
+function fcard(f){return '<div class="fcard" draggable="true" data-f="'+f.id+'"><div class="n">'+esc(f.n)+'</div><div class="mt"><span>'+dot(f.aut)+AUTN[f.aut]+'</span><span>'+(f.tipo==='principal'?'Principal':'Secundaria')+'</span><span>'+sopLbl(f)+'</span><span class="ag">'+AGENTES[f.ag]+'</span></div></div>'}
+function renderBoard(){
+ const col=(id,t,w,cls)=>{const fs=S.funciones.filter(f=>(f.cargo||'')===id);return '<div class="fcol '+(cls||'')+'" data-c="'+id+'"><h3>'+esc(t)+'<span class="cnt">'+fs.length+'</span></h3><div class="who">'+esc(w)+'</div>'+(fs.length?fs.map(fcard).join(''):'<div class="empty">Suelta aquí una función</div>')+'</div>'};
+ $('fboard').innerHTML=col('','Por asignar','Funciones sin dueño','pend')+allCargos().map(c=>col(c.id,c.c,c.p)).join('');
+ renderOrg();
+}
+let dragId=null;
+$('fboard').addEventListener('dragstart',e=>{const c=e.target.closest('.fcard');if(!c)return;dragId=c.dataset.f;c.classList.add('drag');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dragId)}catch(_){}});
+$('fboard').addEventListener('dragend',e=>{const c=e.target.closest('.fcard');if(c)c.classList.remove('drag');document.querySelectorAll('.fcol.over').forEach(x=>x.classList.remove('over'))});
+$('fboard').addEventListener('dragover',e=>{const col=e.target.closest('.fcol');if(!col||!dragId)return;e.preventDefault();document.querySelectorAll('.fcol.over').forEach(x=>x!==col&&x.classList.remove('over'));col.classList.add('over')});
+$('fboard').addEventListener('drop',e=>{const col=e.target.closest('.fcol');if(!col||!dragId)return;e.preventDefault();const f=S.funciones.find(x=>x.id===dragId);dragId=null;if(!f)return;f.cargo=col.dataset.c;save();renderBoard();const c=cargoOf(f.cargo);toast(c?'Asignada a '+c.c:'Movida a Por asignar')});
+$('fboard').addEventListener('click',e=>{const c=e.target.closest('.fcard');if(c)editFn(c.dataset.f)});
+
+const sopTemplate=f=>{const c=cargoOf(f.cargo);return 'SOP · '+f.n+'\nResponsable: '+(c?c.c+' ('+c.p+')':'por asignar')+'\nRelación: '+AGENTES[f.ag]+'\n\nObjetivo: \nCuándo se hace (disparador): \nFrecuencia: \n\nPasos:\n1. \n2. \n3. \n4. \n5. \n\nPrueba de que se hizo (evidencia): \nNúmero que lo mide y meta: \n'+(f.aut!=='no'?'\nQué se puede automatizar: \n':'')};
+function editFn(id){
+ const f=id?S.funciones.find(x=>x.id===id):{id:uid(),cargo:'',n:'',tipo:'principal',sop:'',sopTxt:'',aut:'no',ag:'clientes',nuevo:true};
+ const opt=(v,t,cur)=>'<option value="'+esc(v)+'"'+(v===cur?' selected':'')+'>'+esc(t)+'</option>';
+ openD('<div class="dep">'+(f.nuevo?'Nueva función':'Función')+'</div><h4>'+(esc(f.n)||'Sin nombre')+'</h4>'
+ +'<form class="form" id="ff"><label>Nombre<input name="n" required value="'+esc(f.n)+'" placeholder="Ej. Confirmar citas del día siguiente"></label>'
+ +'<div class="two"><label>Cargo<select name="cargo">'+opt('','Por asignar',f.cargo)+allCargos().map(c=>opt(c.id,c.c+' · '+c.p,f.cargo)).join('')+'</select></label>'
+ +'<label>Tipo<select name="tipo">'+opt('principal','Principal',f.tipo)+opt('secundaria','Secundaria',f.tipo)+'</select></label></div>'
+ +'<div class="two"><label>¿Automatizable?<select name="aut">'+opt('si','Sí',f.aut)+opt('parcial','En parte',f.aut)+opt('no','No, es manual',f.aut)+'</select></label>'
+ +'<label>Relación del negocio<select name="ag">'+Object.entries(AGENTES).map(([k,v])=>opt(k,v,f.ag)).join('')+'</select></label></div>'
+ +'<label>SOP (código o estado)<select name="sop">'+opt('','Sin SOP',f.sop)+opt('borrador','En borrador',f.sop)+(f.sop&&f.sop!=='borrador'?opt(f.sop,f.sop,f.sop):'')+opt('aprobado','Aprobado',f.sop)+'</select></label>'
+ +'<label>Procedimiento<textarea name="sopTxt" placeholder="Pasos del SOP">'+esc(f.sopTxt)+'</textarea></label>'
+ +'<div class="act"><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="genSop">Generar SOP</button>'+(f.nuevo?'':'<button class="btn ghost" type="button" id="delFn">Eliminar</button>')+'</span><button class="btn dark" type="submit">Guardar</button></div></form>');
+ const form=$('ff');
+ $('genSop').addEventListener('click',()=>{const tmp=Object.assign({},f,{n:form.n.value||'Función',cargo:form.cargo.value,ag:form.ag.value,aut:form.aut.value});if(form.sopTxt.value.trim()&&!form.sopTxt.dataset.ok){form.sopTxt.dataset.ok=1;toast('Toca otra vez para reemplazar el texto');return}form.sopTxt.value=sopTemplate(tmp);if(!form.sop.value)form.sop.value='borrador'});
+ if($('delFn'))$('delFn').addEventListener('click',()=>{S.funciones=S.funciones.filter(x=>x.id!==f.id);save();renderBoard();shut();toast('Función eliminada')});
+ form.addEventListener('submit',e=>{e.preventDefault();['n','cargo','tipo','aut','ag','sop','sopTxt'].forEach(k=>f[k]=form[k].value.trim?form[k].value.trim():form[k].value);if(!f.n)return;if(f.nuevo){delete f.nuevo;S.funciones.push(f)}save();renderBoard();renderGen();shut();toast('Función guardada')});
+ setTimeout(()=>form.n.focus(),250);
+}
+$('addFn').addEventListener('click',()=>editFn(null));
+$('addCargo').addEventListener('click',()=>{
+ openD('<div class="dep">Nuevo cargo</div><h4>Agregar un cargo</h4><form class="form" id="cf"><label>Nombre del cargo<input name="c" required placeholder="Ej. Coordinador de compras"></label><label>Quién lo ocupa<input name="p" placeholder="Nombre, IA o Vacante"></label><label>Departamento<select name="d">'+S.deps.map(d=>'<option>'+esc(d)+'</option>').join('')+'</select></label><div class="act"><span></span><button class="btn dark" type="submit">Agregar cargo</button></div></form>');
+ $('cf').addEventListener('submit',e=>{e.preventDefault();const f=e.target;S.cargos.push({id:uid(),c:f.c.value.trim(),p:f.p.value.trim()||'Vacante',d:f.d.value});save();renderBoard();shut();toast('Cargo agregado')});
+});
+$('toGen').addEventListener('click',()=>$('gen').scrollIntoView({behavior:'smooth'}));
+$('copyJson').addEventListener('click',()=>{const t=JSON.stringify(S,null,1);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Datos copiados'),()=>toast('No se pudo copiar'))});
+let armed={};
+const confirmTwice=(k,msg,fn)=>{if(armed[k]){armed[k]=0;fn()}else{armed[k]=1;toast(msg);setTimeout(()=>armed[k]=0,3000)}};
+$('reset').addEventListener('click',()=>confirmTwice('r','Toca otra vez para volver a los datos originales',()=>{S=JSON.parse(JSON.stringify(SEED));save();renderBoard();renderGen();renderObj();toast('Datos restaurados')}));
+$('blank').addEventListener('click',()=>confirmTwice('b','Toca otra vez para empezar una empresa en blanco',()=>{S={empresa:'Nueva empresa',socios:'Por definir',asesor:{c:'Asesor estratégico',p:'Por definir'},deps:['Dirección','Comercial','Operación','Administración'],cargos:[{id:uid(),c:'Gerente general',p:'Por definir',d:'Dirección'},{id:uid(),c:'Comercial',p:'Vacante',d:'Comercial'},{id:uid(),c:'Operación',p:'Vacante',d:'Operación'},{id:uid(),c:'Administración y caja',p:'Vacante',d:'Administración'}],funciones:[],objetivos:''};save();$('empresa').textContent=S.empresa;renderBoard();renderGen();renderObj();toast('Empresa en blanco: usa el generador')}));
+
+/* ---------- Generador E-Myth ---------- */
+const LIB={
+ clientes:['Atraer prospectos con pauta y contenido','Responder y agendar prospectos el mismo día','Presentar la oferta y cerrar la venta','Entregar el servicio con el mismo estándar siempre','Seguimiento posventa y pedir referidos','Atender quejas y garantías','Medir la satisfacción del cliente','Recuperar clientes inactivos'],
+ equipo:['Definir el organigrama y el contrato de cada cargo','Selección y entrenamiento de personal nuevo','Inducción con los SOP del cargo','Reunión semanal del equipo con números','Evaluar el desempeño cada mes','Pagar nómina y comisiones a tiempo','Recoger mejoras a los SOP del equipo'],
+ proveedores:['Seleccionar y negociar con proveedores','Hacer pedidos y controlar el inventario','Recibir y verificar entregas','Pagar a proveedores en la fecha acordada','Evaluar proveedores cada trimestre'],
+ financiero:['Cuadre de caja diario','Facturar y cobrar','Pagos y cuentas por pagar','Cierre de mes y estado de resultados','Presupuesto y metas del mes','Reserva y reparto de utilidades','Informe a socios, bancos e inversionistas']
+};
+let agSel='clientes';
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+function renderGen(){
+ const has=n=>S.funciones.some(f=>norm(f.n)===norm(n));
+ $('agents').innerHTML=Object.entries(AGENTES).map(([k,v])=>{const tot=LIB[k].length,ok=LIB[k].filter(has).length+S.funciones.filter(f=>f.ag===k&&!LIB[k].some(n=>norm(n)===norm(f.n))).length;return '<button type="button" data-a="'+k+'" aria-pressed="'+(k===agSel)+'">'+v+' · '+S.funciones.filter(f=>f.ag===k).length+'</button>'}).join('');
+ $('sugs').innerHTML=LIB[agSel].map((n,i)=>has(n)?'<div class="sug done"><span>'+esc(n)+'</span><button type="button" disabled aria-label="Ya existe">✓</button></div>':'<div class="sug"><span>'+esc(n)+'</span><button type="button" data-i="'+i+'" aria-label="Agregar">+</button></div>').join('');
+}
+$('agents').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;agSel=b.dataset.a;renderGen()});
+$('sugs').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const n=LIB[agSel][+b.dataset.i];S.funciones.push({id:uid(),cargo:'',n,tipo:'principal',sop:'',sopTxt:'',aut:'parcial',ag:agSel});save();renderBoard();renderGen();toast('Agregada a Por asignar')});
+
+renderBoard();renderGen();
+
+/* ---------- Metas, social, documentos ---------- */
 const pd='<span class="pc">Por definir</span>';
 const G=[
- ['Clínica completa','100M de ventas al mes (plan de 120 días)','Caja rápida con pacientes que ya nos conocen','Que funcione sin depender del Doctor ni de los socios'],
- ['Comercial',pd,'Unos 25 contactos al día con las 7 reglas de diciembre','Subir lead → cita: llamar el mismo día y ofrecer 2 horarios'],
- ['Marketing',pd,pd,'Medir costo por cita agendada por canal, no solo por lead'],
- ['Clínica',pd,'Abrir espacios de agenda en diciembre','Plantilla única de presupuesto y plan de tratamiento'],
- ['Administración','Rentabilidad por procedimiento','Cierre antes del día 3 con diferencia 0','Reserva de 10M antes de repartir'],
- ['Dirección','Funciones principales con SOP aprobado','Nota de estrategia del mes antes del día 5','Máximo 3 prioridades al mes, cada una con responsable']
+ ['Negocio','100M de ventas al mes',pd,'Que funcione sin depender de los dueños'],
+ ['Comercial',pd,pd,'Responder y agendar cada lead el mismo día'],
+ ['Marketing',pd,pd,'Medir costo por cita por canal'],
+ ['Operación',pd,pd,'Un estándar de servicio igual para todos'],
+ ['Administración',pd,'Cierre de mes antes del día 3 con diferencia 0','Reserva antes de repartir utilidades'],
+ ['Dirección','Funciones principales con SOP aprobado','Estrategia del mes escrita antes del día 5','Máximo 3 prioridades al mes con responsable']
 ];
 $('goals').innerHTML=G.map(g=>'<div class="goal"><h3>'+g[0]+'</h3><dl><dt>Trimestre</dt><dd>'+g[1]+'</dd><dt>Mes</dt><dd>'+g[2]+'</dd><dt>Estrategia</dt><dd>'+g[3]+'</dd></dl></div>').join('');
-
-/* Social y documentos */
 const row=(a,b,c)=>'<div class="row"><div class="a">'+a+'</div><div class="b">'+b+'</div><div class="c">'+c+'</div></div>';
 $('socialRows').innerHTML=[['Instagram','Seguidores, visualizaciones y alcance del mes'],['Facebook','Seguidores y visualizaciones del mes'],['TikTok','Seguidores y visualizaciones del mes'],['Posts destacados','Los 3 con más visualizaciones del mes']].map(x=>row(x[0],x[1],'Por conectar')).join('');
 const L=(t,h)=>'<a href="'+h+'" target="_blank" rel="noopener">'+t+' ↗</a>';
@@ -267,15 +462,14 @@ $('docRows').innerHTML=[
  [L('Cash ledger','https://docs.google.com/spreadsheets/d/1-97oPwrTmnGHeCxT3Q7LCVkGPDuGaLTUntopCGlLfOw/edit'),'Banco, efectivo, cierre y resumen','Finanzas'],
  [L('Performance','https://docs.google.com/spreadsheets/d/1rJbS_186zEE4BhXN00MGdJhqNESi73U30ELeQgmj1g4/edit'),'Resultados mensuales de marketing por canal','Marketing'],
  [L('Ritmo de ventas','index.html'),'El mes contra el mismo día de cada mes','Tablero'],
- ['FIN-001 Cuadre de caja diario','Helen','SOP'],
+ ['FIN-001 Cuadre de caja diario','Administración y caja','SOP'],
  ['Cierre de mes y reparto de utilidades','En borrador','SOP'],
- ['Reunión de marketing y ventas','En borrador · acta semanal','SOP'],
- ['Reglas para agendar pacientes','Diciembre · responsable Helen','Plan'],
+ ['Reunión semanal de marketing y ventas','En borrador','SOP'],
  ['Plan de 120 días','Meta de 100M al mes','Plan']
 ].map(x=>row(...x)).join('');
 
-/* Tabs */
-const views=['principal','organigrama','metas','social','docs'];
+/* ---------- Pestañas ---------- */
+const views=['principal','organigrama','funciones','metas','social','docs'];
 const show=v=>{if(!views.includes(v))v='principal';views.forEach(x=>$(x).hidden=x!==v);$('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));shut()};
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.v});
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
